@@ -24,6 +24,10 @@ class IdleTimeoutFilter implements FilterInterface
             $time_session = time() - $session->get('last_activity');
 
             if ($time_session > $time_limit) {
+                $idUsuario = $session->get('id_usuario');
+                if ($idUsuario) {
+                    (new \App\Models\PushSubscriptionModel())->deleteByUserId((int) $idUsuario);
+                }
                 $this->userModel->logout($session->get('cedula'));
                 $session->destroy();
                 return redirect()->to('/login');

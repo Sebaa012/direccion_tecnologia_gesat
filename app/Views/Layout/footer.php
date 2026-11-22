@@ -48,6 +48,29 @@
     </footer>
 
     <?= $this->renderSection('scripts') ?>
+
+    <?php if (session()->get('id_usuario') != null): ?>
+        <script>
+            window.VAPID_PUBLIC_KEY = "<?= esc(getenv('VAPID_PUBLIC_KEY') ?: getenv('PUBLIC_VAPID_KEY')) ?>";
+        </script>
+        <script src="<?= base_url('js/notifications/push_client.js') ?>"></script>
+    <?php else: ?>
+        <script>
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                    registrations.forEach(function (registration) {
+                        if (registration.pushManager) {
+                            registration.pushManager.getSubscription().then(function (sub) {
+                                if (sub) {
+                                    sub.unsubscribe();
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+        </script>
+    <?php endif; ?>
 </body>
 
 </html>

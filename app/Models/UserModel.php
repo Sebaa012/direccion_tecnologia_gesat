@@ -49,14 +49,12 @@ class UserModel extends Model
     
         $usuario = $this->db->query("SELECT id_usuario,cedula,nombre_u,apellido_u,correo_electronico,rol FROM $this->table WHERE cedula = ?", [$cedula])->getRowArray();
 
-        $this->db->query("UPDATE $this->table SET activo = '1' WHERE cedula = ?", [$cedula]);
-        //log_message('debug', 'Usuario: ' . json_encode($usuario));
-        //die();
         if (empty($usuario)) {
             return false;
         }
 
         if (password_verify($password, $hash_password)) {
+            $this->db->query("UPDATE $this->table SET activo = '1' WHERE cedula = ?", [$cedula]);
             return $usuario;
         } else {
             return false;
@@ -67,6 +65,11 @@ class UserModel extends Model
     {
         $tecnicos = $this->db->query("SELECT id_usuario, cedula, CONCAT(nombre_u, ' ', apellido_u) as nombre FROM $this->table WHERE rol = 'TECNICO'")->getResultArray();
         return $tecnicos;
+    }
+
+    public function getAdministradores(): array
+    {
+        return $this->db->query("SELECT id_usuario, cedula, CONCAT(nombre_u, ' ', apellido_u) as nombre FROM $this->table WHERE rol = 'ADMINISTRADOR'")->getResultArray();
     }
 
     public function logout($cedula)

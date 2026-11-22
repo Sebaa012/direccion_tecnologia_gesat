@@ -12,7 +12,9 @@
     "require": {
         "php": "^8.2",
         "codeigniter4/framework": "^4.7",
-        "firebase/php-jwt": "^7.2"
+        "firebase/php-jwt": "^7.2",
+        "guzzlehttp/guzzle": "^8.6",
+        "minishlink/web-push": "^11.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",
@@ -54,7 +56,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
     },
     "scripts": {
         "test": "phpunit"

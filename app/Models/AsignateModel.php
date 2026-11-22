@@ -57,6 +57,26 @@ class AsignateModel extends Model
         
         return $updateAsignacion;
     }
+
+    public function getInvolucradosPorSolicitud(int $id_solicitud): array
+    {
+        $rows = $this->db->query(
+            "SELECT tecnico, asignante FROM {$this->table} WHERE id_solicitud = ?",
+            [$id_solicitud]
+        )->getResultArray();
+
+        $ids = [];
+        foreach ($rows as $row) {
+            if (! empty($row['tecnico'])) {
+                $ids[] = (int) $row['tecnico'];
+            }
+            if (! empty($row['asignante'])) {
+                $ids[] = (int) $row['asignante'];
+            }
+        }
+
+        return array_values(array_unique($ids));
+    }
 }
 
 

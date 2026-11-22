@@ -62,9 +62,7 @@ class SolicitudController extends BaseController
 
     public function dashboard()
     {
-        $usuarios = $this->userModel->findAll();
-        //$solicitudes = $this->solicitudModel->getSolicitudes();
-        $usuarios = $this->userModel->getUsuario();
+        $usuarios = $this->userModel->getTecnicos();
         return view('Tickets/TicketsDashboard', ['titulo' => 'Dashboard', 'usuarios' => $usuarios]);
     }
 
@@ -98,6 +96,22 @@ class SolicitudController extends BaseController
         foreach ($idUsuarios as $idUsuario) {
             $this->asignateModel->setAsignacion($idUsuario, $idSolicitud, session()->get('id_usuario'));
         }
+
+        // Consultar datos del ticket y enviar notificación Push a los técnicos asignados ($idUsuarios)
+        $solicitud = $this->solicitudModel->find($idSolicitud);
+        $pushService = new \App\Libraries\PushNotificationService();
+        $pushService->sendToUsers($idUsuarios, [
+            'title'   => 'Nuevo Ticket Asignado (#' . $idSolicitud . ')',
+            'message' => sprintf(
+                'Req: %s | Dpto: %s (%s) | Solicitante: %s',
+                $solicitud['tipo_solicitud'] ?? 'Soporte',
+                $solicitud['departamento'] ?? 'N/A',
+                $solicitud['piso'] ?? '',
+                $solicitud['nombre_solicitante'] ?? ''
+            ),
+            'url'     => '/tickets/mytickets',
+            'tag'     => 'ticket-asignado-' . $idSolicitud,
+        ]);
 
         return $this->response->setJSON([
             'status' => 'success',
@@ -135,6 +149,21 @@ class SolicitudController extends BaseController
             $this->asignateModel->setAsignacion($id_usuario, $id_solicitud, session()->get('id_usuario'));
         }
 
+        // Notificar por Service Worker (Web Push) a los técnicos a quienes se reasignó el ticket escalado
+        $solicitud = $this->solicitudModel->find($id_solicitud);
+        $pushService = new \App\Libraries\PushNotificationService();
+        $pushService->sendToUsers($id_usuarios, [
+            'title'   => 'Ticket Reasignado a tu Bandeja (#' . $id_solicitud . ')',
+            'message' => sprintf(
+                'Ticket escalado reasignado | %s - Dpto: %s (Solicitante: %s)',
+                $solicitud['tipo_solicitud'] ?? 'Soporte',
+                $solicitud['departamento'] ?? 'N/A',
+                $solicitud['nombre_solicitante'] ?? ''
+            ),
+            'url'     => '/tickets/mytickets',
+            'tag'     => 'ticket-reasignado-' . $id_solicitud,
+        ]);
+
         return redirect()->to('/tickets/pendientes?reasign=1');
     }
 
@@ -155,32 +184,83 @@ class SolicitudController extends BaseController
 
 
     public function resolveTicket($id_ticket){
-    //var_dump($id_ticket);die();    
-    if (!empty($id_ticket)) {
+        if (!empty($id_ticket)) {
+            $descripcion = $this->request->getPost('descripcion');
             $data = [
                 'estado' => 'RESUELTO',
                 'fecha_res' => date('Y-m-d H:i:s'),
-                'desc_resolucion' => $this->request->getpost('descripcion'),
+                'desc_resolucion' => $descripcion,
                 'cont' => '1'
             ];
             $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
             $this->asignateModel->updateAsignacion($id_ticket, $data);
+            $this->notificarCambioEstadoTicket((int) $id_ticket, 'RESUELTO', $descripcion);
             return redirect()->to('/tickets/mytickets?resolved=1');
         }
     }
 
     public function escalarTicket($id_ticket){
-        //var_dump($this->request->getpost('descripcion_ur')); die();
         if (!empty($id_ticket)) {
+            $descripcion = $this->request->getPost('descripcion');
             $data = [
                 'estado' => 'NO RESUELTO',
                 'fecha_esc' => date('Y-m-d H:i:s'),
-                'desc_resolucion' => $this->request->getpost('descripcion'),
+                'desc_resolucion' => $descripcion,
                 'cont' => '0'
             ];
             $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
             $this->asignateModel->updateAsignacion($id_ticket, $data);
+            $this->notificarCambioEstadoTicket((int) $id_ticket, 'NO RESUELTO', $descripcion);
             return redirect()->to('/tickets/mytickets?escalated=1');
         }
+    }
+
+    private function notificarCambioEstadoTicket(int $idTicket, string $estado, ?string $descripcion): void
+    {
+        $solicitud = $this->solicitudModel->find($idTicket);
+
+        $adminIds = array_column($this->userModel->getAdministradores(), 'id_usuario');
+        $involucrados = $this->asignateModel->getInvolucradosPorSolicitud($idTicket);
+        $actorId = session()->get('id_usuario');
+
+        $destinatarios = array_values(array_unique(array_filter(array_map(
+            'intval',
+            array_merge($adminIds, $involucrados, $actorId ? [$actorId] : [])
+        ))));
+
+        if ($destinatarios === []) {
+            return;
+        }
+
+        $nombreActor = trim((string) session()->get('nombre_u') . ' ' . (string) session()->get('apellido_u'));
+        if ($nombreActor === '') {
+            $nombreActor = 'Un usuario';
+        }
+
+        $detalle = trim((string) $descripcion);
+        if (mb_strlen($detalle) > 120) {
+            $detalle = mb_substr($detalle, 0, 117) . '...';
+        }
+        if ($detalle === '') {
+            $detalle = 'Sin detalle adicional';
+        }
+
+        $esResuelto = ($estado === 'RESUELTO');
+        $pushService = new \App\Libraries\PushNotificationService();
+        $pushService->sendToUsers($destinatarios, [
+            'title'   => $esResuelto
+                ? 'Ticket Resuelto (#' . $idTicket . ')'
+                : 'Ticket No Resuelto / Escalado (#' . $idTicket . ')',
+            'message' => sprintf(
+                'Por: %s | %s - Dpto: %s | %s: %s',
+                $nombreActor,
+                $solicitud['tipo_solicitud'] ?? 'Soporte',
+                $solicitud['departamento'] ?? 'N/A',
+                $esResuelto ? 'Detalle' : 'Motivo',
+                $detalle
+            ),
+            'url'     => $esResuelto ? '/dashboard' : '/tickets/pendientes',
+            'tag'     => ($esResuelto ? 'ticket-resuelto-' : 'ticket-no-resuelto-') . $idTicket,
+        ]);
     }
 }

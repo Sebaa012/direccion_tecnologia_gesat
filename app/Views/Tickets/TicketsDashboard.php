@@ -84,7 +84,7 @@ if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
                     <p class="text-danger small mb-2 d-none" id="asignar-error"></p>
                     <?php foreach ($usuarios as $usuario): ?>
                         <label class="form-check-label d-flex justify-content-between align-items-center border p-2 rounded mb-2" for="id_usuario_<?= $usuario['id_usuario'] ?>">
-                            <?= esc($usuario['nombre_u'] . ' ' . $usuario['apellido_u']) ?>
+                            <?= esc($usuario['nombre']) ?>
                             <input type="checkbox" class="form-check-input" name="id_usuario[]" id="id_usuario_<?= $usuario['id_usuario'] ?>" value="<?= $usuario['id_usuario'] ?>">
                         </label>
                     <?php endforeach; ?>

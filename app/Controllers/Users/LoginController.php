@@ -32,9 +32,21 @@ class LoginController extends Controller
             log_message('debug', 'Controller: Usuario Logueado: ' . json_encode($usuario));
             if ($usuario == null || $usuario == false) {
                 return redirect()->to('/login?error=2');
-            } else if ($usuario != null || $usuario != false) {
+            } else if ($usuario != null && $usuario != false) {
                 $session = \Config\Services::session();
                 $session->set($usuario);
+                // Flag en sesión para disparar notificación de bienvenida al completarse la suscripción del navegador
+                $session->setFlashdata('login_notification_pending', true);
+
+                // Si el usuario ya posee dispositivos suscritos, notifica el nuevo inicio de sesión de inmediato
+                $pushService = new \App\Libraries\PushNotificationService();
+                $pushService->sendToUsers([(int) $usuario['id_usuario']], [
+                    'title'   => 'Inicio de Sesión en GESAT',
+                    'message' => 'Hola ' . $usuario['nombre_u'] . ', se ha iniciado sesión en tu cuenta (' . date('d/m/Y H:i') . ').',
+                    'url'     => ($usuario['rol'] === 'TECNICO') ? '/tickets/mytickets' : '/dashboard',
+                    'tag'     => 'login-user-' . $usuario['id_usuario'],
+                ]);
+
                 return redirect()->to('/dashboard');
             }
         }
@@ -43,6 +55,10 @@ class LoginController extends Controller
     public function logout()
     {
         $session = session();
+        $idUsuario = $session->get('id_usuario');
+        if ($idUsuario) {
+            (new \App\Models\PushSubscriptionModel())->deleteByUserId((int) $idUsuario);
+        }
         $logout = $this->userModel->logout($session->get('cedula'));
         $session->destroy();
         return redirect()->to('/login');

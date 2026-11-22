@@ -20,6 +20,8 @@ $routes->get('/reportes/bitacora', 'Reportes\ReportController::generateReport');
 
 
 $routes->post('/logout', 'Users\LoginController::logout');
+$routes->post('notificaciones/suscribir', 'Notificaciones\NotificacionController::suscribir');
+$routes->get('notificaciones/estado-sesion', 'Notificaciones\NotificacionController::estadoSesion');
 
 $routes->group(
     'administration',
