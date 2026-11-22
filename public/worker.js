@@ -1,4 +1,3 @@
-// Archivo: public/worker.js
 self.addEventListener('push', event => {
     let data = {
         title: 'GESAT - Notificación',
@@ -25,10 +24,8 @@ self.addEventListener('push', event => {
         data: { url: data.url || '/dashboard' }
     };
 
-    // Verifica que exista una sesión activa antes de mostrar la notificación
     const statusUrl = new URL('notificaciones/estado-sesion', self.registration.scope).href;
 
-    // event.waitUntil mantiene activo el Service Worker hasta validar sesión y mostrar la alerta
     event.waitUntil(
         fetch(statusUrl, { credentials: 'include', cache: 'no-store' })
             .then(response => (response.ok ? response.json() : { authenticated: false }))
@@ -43,7 +40,6 @@ self.addEventListener('push', event => {
                 return self.registration.showNotification(data.title, options);
             })
             .catch(() => {
-                // No mostrar notificación si no se puede confirmar sesión activa
             })
     );
 });

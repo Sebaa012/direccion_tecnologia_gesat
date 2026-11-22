@@ -16,7 +16,8 @@ class PushSubscriptionModel extends Model
         string $endpoint,
         string $p256dh,
         string $auth,
-        ?string $ua = null
+        ?string $ua = null,
+        string $ip
     ): bool {
         $ua = $ua !== null ? substr($ua, 0, 255) : null;
 
@@ -38,6 +39,7 @@ class PushSubscriptionModel extends Model
             'p256dh'     => $p256dh,
             'auth'       => $auth,
             'user_agent' => $ua,
+            'ip_address' => $ip
         ]);
 
         return true; // Nueva suscripción registrada

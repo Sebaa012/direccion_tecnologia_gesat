@@ -32,7 +32,8 @@ class NotificacionController extends BaseController
             $json['endpoint'],
             $json['keys']['p256dh'],
             $json['keys']['auth'],
-            $this->request->getUserAgent()->getAgentString()
+            $this->request->getUserAgent()->getAgentString(),
+            $this->request->getIPAddress()
         );
 
         // Si viene de un inicio de sesión reciente o es un navegador nuevo, enviar bienvenida Push

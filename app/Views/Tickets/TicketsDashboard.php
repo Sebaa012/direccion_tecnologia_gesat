@@ -1,6 +1,12 @@
 <?php echo $this->extend('Layout/layout'); ?>
 <?php echo $this->section('content') ?>
 
+<?php if (session()->get('rol') !=  'ADMINISTRADOR'){ ?>
+    <script>
+        window.location.href = "/";
+    </script>
+<?php } ?>
+
 <?php 
 if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
     <div class="alert alert-success" role="alert">Solicitud asignada correctamente</div>

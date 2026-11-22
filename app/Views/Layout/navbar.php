@@ -6,16 +6,15 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="<?= base_url('/dashboard') ?>">Tickets</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>">Mis Tickets</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('/tickets/pendientes') ?>">Pendientes</a>
-                </li>
+                
                 <?php if (session()->get('rol') == 'ADMINISTRADOR') { ?>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="<?= base_url('/dashboard') ?>">Tickets</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= base_url('/tickets/pendientes') ?>">Pendientes</a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= base_url('reportes') ?>">Reportes</a>
                     </li>
@@ -23,6 +22,9 @@
                         <a class="nav-link" href="<?= base_url('administration') ?>">Administrar Usuarios</a>
                     </li>
                 <?php } ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>">Mis Tickets</a>
+                </li>
             </ul>
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item mt-3 py-2 my-sm-0">

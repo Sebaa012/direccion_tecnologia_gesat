@@ -47,7 +47,11 @@ class LoginController extends Controller
                     'tag'     => 'login-user-' . $usuario['id_usuario'],
                 ]);
 
-                return redirect()->to('/dashboard');
+                if($usuario['rol']== 'ADMINISTRADOR'){
+                    return redirect()->to('/dashboard');
+                }else{
+                    return redirect()->to('/tickets/mytickets');
+                }
             }
         }
     }
