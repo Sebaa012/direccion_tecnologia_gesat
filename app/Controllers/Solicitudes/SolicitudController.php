@@ -169,9 +169,14 @@ class SolicitudController extends BaseController
 
     public function misTickets()
     {
+        return view('Tickets/MisTickets', ['titulo' => 'Tickets Pendientes']);
+    }
+
+    public function listarMisTicketsAjax()
+    {
         $id_usuario = session('id_usuario');
         $solicitudes = $this->asignateModel->getAsignaciones($id_usuario);
-        return view('Tickets/MisTickets', ['titulo' => 'Tickets Pendientes', 'solicitudes' => $solicitudes]);
+        return $this->response->setJSON($solicitudes);
     }
 
      public function ticketsPendientes()
@@ -183,36 +188,78 @@ class SolicitudController extends BaseController
     }
 
 
-    public function resolveTicket($id_ticket){
-        if (!empty($id_ticket)) {
-            $descripcion = $this->request->getPost('descripcion');
-            $data = [
-                'estado' => 'RESUELTO',
-                'fecha_res' => date('Y-m-d H:i:s'),
-                'desc_resolucion' => $descripcion,
-                'cont' => '1'
-            ];
-            $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
-            $this->asignateModel->updateAsignacion($id_ticket, $data);
-            $this->notificarCambioEstadoTicket((int) $id_ticket, 'RESUELTO', $descripcion);
-            return redirect()->to('/tickets/mytickets?resolved=1');
+    public function resolveTicket($id_ticket)
+    {
+        $descripcion = trim((string) $this->request->getPost('descripcion'));
+
+        if (empty($id_ticket) || $descripcion === '') {
+            if ($this->request->isAJAX()) {
+                return $this->response->setJSON([
+                    'status'    => 'error',
+                    'message'   => 'La descripción no puede estar vacía.',
+                    'csrf_hash' => csrf_hash(),
+                ]);
+            }
+
+            return redirect()->to('/tickets/mytickets?error=1');
         }
+
+        $data = [
+            'estado'          => 'RESUELTO',
+            'fecha_res'       => date('Y-m-d H:i:s'),
+            'desc_resolucion' => $descripcion,
+            'cont'            => '1',
+        ];
+        $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
+        $this->asignateModel->updateAsignacion($id_ticket, $data);
+        $this->notificarCambioEstadoTicket((int) $id_ticket, 'RESUELTO', $descripcion);
+
+        if ($this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'status'    => 'success',
+                'message'   => 'Solicitud resuelta correctamente',
+                'csrf_hash' => csrf_hash(),
+            ]);
+        }
+
+        return redirect()->to('/tickets/mytickets?resolved=1');
     }
 
-    public function escalarTicket($id_ticket){
-        if (!empty($id_ticket)) {
-            $descripcion = $this->request->getPost('descripcion');
-            $data = [
-                'estado' => 'NO RESUELTO',
-                'fecha_esc' => date('Y-m-d H:i:s'),
-                'desc_resolucion' => $descripcion,
-                'cont' => '0'
-            ];
-            $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
-            $this->asignateModel->updateAsignacion($id_ticket, $data);
-            $this->notificarCambioEstadoTicket((int) $id_ticket, 'NO RESUELTO', $descripcion);
-            return redirect()->to('/tickets/mytickets?escalated=1');
+    public function escalarTicket($id_ticket)
+    {
+        $descripcion = trim((string) $this->request->getPost('descripcion'));
+
+        if (empty($id_ticket) || $descripcion === '') {
+            if ($this->request->isAJAX()) {
+                return $this->response->setJSON([
+                    'status'    => 'error',
+                    'message'   => 'La descripción no puede estar vacía.',
+                    'csrf_hash' => csrf_hash(),
+                ]);
+            }
+
+            return redirect()->to('/tickets/mytickets?error=1');
         }
+
+        $data = [
+            'estado'          => 'NO RESUELTO',
+            'fecha_esc'       => date('Y-m-d H:i:s'),
+            'desc_resolucion' => $descripcion,
+            'cont'            => '0',
+        ];
+        $this->solicitudModel->setSolicitudResolucion($id_ticket, $data);
+        $this->asignateModel->updateAsignacion($id_ticket, $data);
+        $this->notificarCambioEstadoTicket((int) $id_ticket, 'NO RESUELTO', $descripcion);
+
+        if ($this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'status'    => 'success',
+                'message'   => 'Ticket marcado como no resuelto correctamente',
+                'csrf_hash' => csrf_hash(),
+            ]);
+        }
+
+        return redirect()->to('/tickets/mytickets?escalated=1');
     }
 
     private function notificarCambioEstadoTicket(int $idTicket, string $estado, ?string $descripcion): void
