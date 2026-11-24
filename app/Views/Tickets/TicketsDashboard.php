@@ -20,7 +20,7 @@ if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
         </div>
 
     </div>
-
+    <!--
     <div class="container mb-3">
         <div class="row justify-content-center">
             <div class="col-md-3">
@@ -49,6 +49,7 @@ if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
             </div>
         </div>
     </div>
+-->
 
     <div class="container">
         <div class="row justify-content-center">

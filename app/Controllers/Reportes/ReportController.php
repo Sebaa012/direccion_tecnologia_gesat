@@ -69,7 +69,7 @@ class ReportController extends BaseController
         foreach ($bitacora as $solicitud) {
             if($solicitud['estado'] == 'PENDIENTE')
             {
-                $html .= '<tr style="background-color: #f8f9fa;">';
+                $html .= '<tr style="background-color: red;">';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['departamento'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['tipo_solicitud'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '</tr>';
