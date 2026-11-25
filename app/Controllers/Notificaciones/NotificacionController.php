@@ -36,8 +36,13 @@ class NotificacionController extends BaseController
             $this->request->getIPAddress()
         );
 
+        $loginNotificationPending = (bool) session()->get('login_notification_pending');
+        if ($loginNotificationPending) {
+            session()->remove('login_notification_pending');
+        }
+
         // Si viene de un inicio de sesión reciente o es un navegador nuevo, enviar bienvenida Push
-        if ($isNew || session()->getFlashdata('login_notification_pending')) {
+        if ($isNew || $loginNotificationPending) {
             $rol   = session()->get('rol');
             $total = count((new AsignateModel())->getAsignaciones((int) $idUsuario));
 

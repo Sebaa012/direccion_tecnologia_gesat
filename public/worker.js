@@ -40,6 +40,7 @@ self.addEventListener('push', event => {
                 return self.registration.showNotification(data.title, options);
             })
             .catch(() => {
+                return self.registration.showNotification(data.title, options);
             })
     );
 });

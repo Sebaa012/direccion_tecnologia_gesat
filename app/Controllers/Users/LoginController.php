@@ -36,7 +36,7 @@ class LoginController extends Controller
                 $session = \Config\Services::session();
                 $session->set($usuario);
                 // Flag en sesión para disparar notificación de bienvenida al completarse la suscripción del navegador
-                $session->setFlashdata('login_notification_pending', true);
+                $session->set('login_notification_pending', true);
 
                 // Si el usuario ya posee dispositivos suscritos, notifica el nuevo inicio de sesión de inmediato
                 $pushService = new \App\Libraries\PushNotificationService();

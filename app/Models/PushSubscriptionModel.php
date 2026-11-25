@@ -23,6 +23,7 @@ class PushSubscriptionModel extends Model
 
         $existing = $this->db->table($this->table)->where('endpoint', $endpoint)->get()->getRowArray();
         if ($existing) {
+            $ownerChanged = (int) ($existing['id_usuario'] ?? 0) !== $idUsuario;
             $this->db->table($this->table)->where('endpoint', $endpoint)->update([
                 'id_usuario' => $idUsuario,
                 'p256dh'     => $p256dh,
@@ -30,7 +31,7 @@ class PushSubscriptionModel extends Model
                 'user_agent' => $ua,
             ]);
 
-            return false; // Ya existía, solo se actualizó el propietario/llaves
+            return $ownerChanged; // Si cambió el usuario en el mismo navegador, tratar como nueva suscripción
         }
 
         $this->db->table($this->table)->insert([
