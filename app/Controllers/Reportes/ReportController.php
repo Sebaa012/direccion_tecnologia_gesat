@@ -110,7 +110,7 @@ class ReportController extends BaseController
         // Contenido del reporte
         $html = '<h1>Historial de Solictitudes del mes de: </h1>';
         $html .= '<p>Fecha: ' . date('Y-m-d H:i:s') . ' Emisor: ' . session()->get('nombre_u') . ' ' . session()->get('apellido_u') . '</p>';
-        $html .= '<h2>Solicitudes Atendidas</h2>';
+        $html .= '<h2>Solicitudes Registradas</h2>';
         $html .= '<table border="1" cellpadding="5">';
         $html .= '<tr>
                       <th>ID Solicitud</th>
