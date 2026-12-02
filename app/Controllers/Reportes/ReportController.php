@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Controllers\Reportes;
 
@@ -18,11 +18,11 @@ class ReportController extends BaseController
 
     public function reportView()
     {
-        
+
         return view('Report/Reports', ['titulo' => 'Reportes']);
     }
 
-    public function generateReport()
+    public function generateReportBitacoras()
     {
         $fecha_hoy = date('Y-m-d H:i:s');
         $bitacora = $this->solicitudModel->getBitacoraSolicitudes($fecha_hoy);
@@ -85,6 +85,69 @@ class ReportController extends BaseController
         $pdf->Output('bitacora_solicitudes.pdf', 'I');
         exit;
     }
+
+    public function generateReportSolicitudes(){
+        $mes = intval ($this->request->getPost('mes_select'));
+        //var_dump($this->request->getPost('mes_select'));die();
+        $reporte = $this->solicitudModel->getSolicitudesMensual($mes);
+
+        // Crear una nueva instancia de TCPDF
+        $pdf = new TCPDF();
+        $pdf->SetCreator(PDF_CREATOR);
+        $pdf->SetAuthor('Tu Nombre');
+        $pdf->SetTitle('Historial de Solicitudes');
+        $pdf->SetHeaderData('', 0, 'Historial de Solicitudes', '');
+        $pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
+        $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+        $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+        $pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
+        $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
+        $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
+        $pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
+        $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
+        $pdf->AddPage();
+
+        // Contenido del reporte
+        $html = '<h1>Historial de Solictitudes del mes de: </h1>';
+        $html .= '<p>Fecha: ' . date('Y-m-d H:i:s') . ' Emisor: ' . session()->get('nombre_u') . ' ' . session()->get('apellido_u') . '</p>';
+        $html .= '<h2>Solicitudes Atendidas</h2>';
+        $html .= '<table border="1" cellpadding="5">';
+        $html .= '<tr>
+                      <th>ID Solicitud</th>
+                      <th>Departamento</th>
+                      <th>Solicitante</th>
+                      <th>Fecha de Solicitud</th>
+                      <th>Fecha de Resolución</th>
+                      <th>Estado</th>
+                  </tr>';
+
+        if (empty($reporte)) {
+            $html .= '<tr><td colspan="6" align="center">No hay solicitudes registradas para el mes seleccionado.</td></tr>';
+        } else {
+            foreach ($reporte as $solicitud) {
+                $html .= '<tr>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['id_solicitud'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['departamento'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['nombre_solicitante'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['fecha_soli'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['fecha_res'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['estado'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '</tr>';
+            }
+        }
+
+        $html .= '</table>';
+
+        $pdf->SetFont('helvetica', '', 11);
+
+        $pdf->writeHTML($html, true, false, true, false, '');
+
+
+        $pdf->Output('bitacora_solicitudes.pdf', 'I');
+        exit;
+    }
+
+
 
 }
 

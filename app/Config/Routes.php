@@ -15,7 +15,8 @@ $routes->get('/solicitudes', 'Solicitudes\SolicitudController::solicitudes');
 $routes->post('/saveSolicitud', 'Solicitudes\SolicitudController::setSolicitud');
 
 $routes->get('/reportes', 'Reportes\ReportController::reportView');
-$routes->get('/reportes/bitacora', 'Reportes\ReportController::generateReport');
+$routes->get('/reportes/bitacora', 'Reportes\ReportController::generateReportBitacoras');
+$routes->post('/reportes/historial', 'Reportes\ReportController::generateReportSolicitudes');
 
 
 

@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Models;
 
@@ -60,7 +60,7 @@ class SolicitudModel extends Model
 
     public function getSolicitudesReasignacion(){
         $solicitudes = $this->db->query(
-            "SELECT a.id_solicitud, a.desc_resolucion, CONCAT(u.nombre_u, ' ', u.apellido_u) as nombre_tecnico, s.departamento, s.tipo_solicitud, s.nombre_solicitante as solicitante, a.estado 
+            "SELECT a.id_solicitud, a.desc_resolucion, CONCAT(u.nombre_u, ' ', u.apellido_u) as nombre_tecnico, s.departamento, s.tipo_solicitud, s.nombre_solicitante as solicitante, a.estado
             FROM {$this->table} s
             INNER JOIN bitacoras.asignaciones a ON s.id_solicitud = a.id_solicitud
             INNER JOIN autenticacion.usuarios u ON a.tecnico = u.id_usuario
@@ -71,14 +71,24 @@ class SolicitudModel extends Model
 
     public function getBitacoraSolicitudes($fecha_hoy){
         $bitacora = $this->db->query(
-            "SELECT departamento, tipo_solicitud, estado 
-                FROM {$this->table} 
+            "SELECT departamento, tipo_solicitud, estado
+                FROM {$this->table}
                 WHERE fecha_soli >= (?::timestamp - INTERVAL '8 hours')",
             [$fecha_hoy]
         )->getResultArray();
 
         log_message('info', 'Consulta de bitácora ejecutada: ' . $this->db->getLastQuery());
         return $bitacora;
+    }
+
+    public function getSolicitudesMensual($mes){
+        $reporte = $this->db->query(
+            "SELECT id_solicitud, departamento, nombre_solicitante, fecha_soli, fecha_res, estado
+            FROM {$this->table}
+            WHERE EXTRACT(MONTH FROM fecha_soli) = ?;",[$mes]
+        )->getResultArray();
+        log_message('info', 'Consulta de solicitudes del mes seleccionado: ' . $this->db->getLastQuery());
+        return $reporte;
     }
 
 
