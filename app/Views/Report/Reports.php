@@ -39,7 +39,7 @@
                 <input type="hidden" name="historial" id="historial" value="">
                 <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title fw-bold text-white">Generar historial por mes</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white id_close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <p class="text-danger small mb-2 d-none" id="escalate-error"></p>
@@ -60,7 +60,7 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-secondary id_close" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-success">Listo</button>
                 </div>
             </form>

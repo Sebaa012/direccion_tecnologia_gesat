@@ -83,6 +83,7 @@ class SolicitudModel extends Model
 
     public function getSolicitudesMensual($mes){
         $year = intval (date('Y'));
+        //var_dump($year);die();
         $reporte = $this->db->query(
             "SELECT id_solicitud, departamento, nombre_solicitante, fecha_soli, fecha_res, estado
             FROM {$this->table}

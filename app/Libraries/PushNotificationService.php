@@ -64,12 +64,26 @@ class PushNotificationService
                 $this->webPush->queueNotification($subscription, $jsonPayload);
             }
 
-            foreach ($this->webPush->flush() as $report) {
-                if (! $report->isSuccess() && $report->isSubscriptionExpired()) {
-                    $this->subModel->deleteByEndpoint((string) $report->getRequest()->getUri());
-                } elseif (! $report->isSuccess()) {
-                    log_message('warning', 'PushNotificationService: Fallo enviando notificación a ' . $report->getEndpoint() . ': ' . $report->getReason());
+            // Suprimir únicamente el deprecation de JWSBuilder::create() en web-token/jwt-framework
+            // para evitar que su stack trace (con la clave VAPID binaria) rompa la DebugToolbar.
+            $prevHandler = set_error_handler(static function (int $errno, string $errstr, string $errfile = '', int $errline = 0) use (&$prevHandler): bool {
+                if ($errno === E_USER_DEPRECATED && str_contains($errstr, 'JWSBuilder::create()')) {
+                    return true;
                 }
+
+                return $prevHandler ? (bool) $prevHandler($errno, $errstr, $errfile, $errline) : false;
+            });
+
+            try {
+                foreach ($this->webPush->flush() as $report) {
+                    if (! $report->isSuccess() && $report->isSubscriptionExpired()) {
+                        $this->subModel->deleteByEndpoint((string) $report->getRequest()->getUri());
+                    } elseif (! $report->isSuccess()) {
+                        log_message('warning', 'PushNotificationService: Fallo enviando notificación a ' . $report->getEndpoint() . ': ' . $report->getReason());
+                    }
+                }
+            } finally {
+                restore_error_handler();
             }
         } catch (\Throwable $e) {
             log_message('error', 'PushNotificationService: Error al enviar notificaciones Push: ' . $e->getMessage());
