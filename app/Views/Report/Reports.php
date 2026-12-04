@@ -25,7 +25,7 @@
                     <h2 class="card-title text-center mb-4">Reportes de Solicitudes</h2>
                     <div class="d-grid gap-3">
                         <button class="btn btn-primary btn-lg" id="btn-historial">Reporte de Solicitudes</button>
-                        <a href="<?= base_url('reportes/bitacora') ?>" class="btn btn-secondary btn-lg">Bitácora de Solicitudes</a>
+                        <a href="<?= base_url('reportes/bitacora') ?>" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer">Bitácora de Solicitudes</a>
                     </div>
                 </div>
             </div>
@@ -34,7 +34,7 @@
 <div class="modal" id="modal-historial">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="form-historial" method="post" action="<?=base_url('/reportes/historial');?>">
+            <form id="form-historial" method="post" action="<?=base_url('/reportes/historial');?>" target="_blank">
                 <?= csrf_field() ?>
                 <input type="hidden" name="historial" id="historial" value="">
                 <div class="modal-header bg-primary text-white">

@@ -87,7 +87,8 @@ class SolicitudModel extends Model
         $reporte = $this->db->query(
             "SELECT id_solicitud, departamento, nombre_solicitante, fecha_soli, fecha_res, estado
             FROM {$this->table}
-            WHERE EXTRACT(MONTH FROM fecha_soli) = ? AND EXTRACT(YEAR FROM fecha_soli) = ?;",[$mes, $year]
+            WHERE EXTRACT(MONTH FROM fecha_soli) = ? AND EXTRACT(YEAR FROM fecha_soli) = ?
+            ORDER BY id_solicitud;",[$mes, $year]
         )->getResultArray();
         log_message('info', 'Consulta de solicitudes del mes seleccionado: ' . $this->db->getLastQuery());
         return $reporte;
