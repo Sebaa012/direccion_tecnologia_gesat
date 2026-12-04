@@ -9,42 +9,56 @@
 <?php } ?>
 
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-11 col-sm-8 col-md-6 col-lg-5">
-            <table class="table table-sm table-bordered table-striped table-hover border border-dark shadow-sm">
-                <thead>
-                    <tr>
-                        <td class="bg-dark text-white py-2">
-                            <h4 class="text-center mb-0">Administración de Usuarios</h4>
-                        </td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="border border-dark">
-                        <td class="d-flex justify-content-center py-2">
-                            <a href="<?= base_url('/administration/insert') ?>" class="btn btn-success w-75">Crear Usuario <i class="fa-solid fa-user-plus"></i></a>
-                        </td>
-                    </tr>
-                    <tr class="border border-dark">
-                        <td class="d-flex justify-content-center py-2">
-                            <a href="#" class="btn btn-warning w-75" id="btn-actualizar">Actualizar Usuario <i class="fa-solid fa-user-pen"></i></a>
-                        </td>
-                    </tr>
-                    <tr class="border border-dark">
-                        <td class="d-flex justify-content-center py-2">
-                            <a href="#" class="btn btn-danger w-75" id="btn-eliminar">Eliminar Usuario <i class="fa-solid fa-user-xmark"></i></a>
-                        </td>
-                    </tr>
-                    <tr class="border border-dark">
-                        <td class="d-flex justify-content-center py-2">
-                            <a href="<?= base_url('/administration/consult') ?>" class="btn btn-primary w-75">Consultar Usuario <i class="fa-solid fa-user-check"></i></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+<div class="container mt-3">
+    <h1 class="title text-center border-bottom fw-bold">Administración de Usuarios</h1>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+        <div class="col">
+            <div class="card shadow-sm text-center h-100 w-100">
+                <div class="card-title pt-3">
+                    <h4 class="text-center fw-bold">Crear Usuario</h4>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text text-muted text-left">Cree un usuario a partir de su cédula y determine su rol.</p>
+                    <a href="<?= base_url('/administration/insert') ?>" class="btn btn-success w-75 mt-auto mx-auto">Crear Usuario <i class="fa-solid fa-user-plus"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm text-center h-100 w-100">
+                <div class="card-title pt-3">
+                    <h4 class="text-center fw-bold">Actualizar Usuario</h4>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text text-muted text-left">Actualice los datos del usuario (Nombre, Apellido, Contraseña, Rol y Teléfono).</p>
+                    <a href="#" class="btn btn-warning w-75 mt-auto mx-auto" id="btn-actualizar">Actualizar Usuario <i class="fa-solid fa-user-pen"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm text-center h-100 w-100">
+                <div class="card-title pt-3">
+                    <h4 class="text-center fw-bold">Eliminar Usuario</h4>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text text-left text-danger">Eliminar un usuario puede implicar una pérdida en las solicitudes registradas</p>
+                    <a href="#" class="btn btn-danger w-75 mt-auto mx-auto" id="btn-eliminar">Eliminar Usuario <i class="fa-solid fa-user-xmark"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm text-center h-100 w-100">
+                <div class="card-title pt-3">
+                    <h4 class="text-center fw-bold">Consultar Usuarios</h4>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text text-muted text-left">Datos  de los usuarios (estadísticas e información personal).</p>
+                    <a href="<?= base_url('/administration/consult') ?>" class="btn btn-primary w-75 mt-auto mx-auto">Consultar Usuario <i class="fa-solid fa-user-check"></i></a>
+                </div>
+            </div>
         </div>
     </div>
+
+
 </div>
 
 <div class="modal" id="modal-actualizar">
@@ -81,7 +95,7 @@
                     <?php foreach ($usuarios as $usuario): ?>
                         <form action="<?= base_url('administration/deleteUser/' . $usuario['id_usuario']) ?>" method="post" class="d-flex justify-content-between align-items-center border p-2 rounded mb-2">
                         <?= csrf_field() ?>
-    
+
                         <?= $usuario['nombre_u'] . " " . $usuario['apellido_u'] ?>
                             <input type="hidden" name="id_usuario" value="<?= $usuario['id_usuario'] ?>">
                             <button type="submit" class="btn btn-danger" onclick="return confirm('¿Está seguro de eliminar este usuario?')"><i class="fa-solid fa-user-xmark"></i></button>

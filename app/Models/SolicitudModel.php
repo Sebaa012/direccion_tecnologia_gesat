@@ -73,7 +73,8 @@ class SolicitudModel extends Model
         $bitacora = $this->db->query(
             "SELECT departamento, tipo_solicitud, estado
                 FROM {$this->table}
-                WHERE fecha_soli >= (?::timestamp - INTERVAL '8 hours')",
+                WHERE fecha_soli >= (?::timestamp - INTERVAL '8 hours')
+                ORDER BY id_solicitud",
             [$fecha_hoy]
         )->getResultArray();
 
