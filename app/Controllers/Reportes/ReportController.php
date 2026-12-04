@@ -88,8 +88,20 @@ class ReportController extends BaseController
 
     public function generateReportSolicitudes(){
         $mes = intval ($this->request->getPost('mes_select'));
+        $mes_str = '';
         //var_dump($this->request->getPost('mes_select'));die();
         $reporte = $this->solicitudModel->getSolicitudesMensual($mes);
+
+        $meses = [
+            1 => 'Enero', 2 => 'Febrero', 3 => 'Marzo', 4 => 'Abril', 5 => 'Mayo', 6 => 'Junio',
+            7 => 'Julio', 8 => 'Agosto', 9 => ' Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre'
+        ];
+
+        foreach($meses as $key => $value){
+            if($key == $mes){
+                $mes_str = $value;
+            }
+        }
 
         // Crear una nueva instancia de TCPDF
         $pdf = new TCPDF();
@@ -108,7 +120,7 @@ class ReportController extends BaseController
         $pdf->AddPage();
 
         // Contenido del reporte
-        $html = '<h1>Historial de Solictitudes del mes de: </h1>';
+        $html = '<h1>Historial de Solictitudes del mes de: '. $mes_str .' </h1>';
         $html .= '<p>Fecha: ' . date('Y-m-d H:i:s') . ' Emisor: ' . session()->get('nombre_u') . ' ' . session()->get('apellido_u') . '</p>';
         $html .= '<h2>Solicitudes Registradas</h2>';
         $html .= '<table border="1" cellpadding="5">';
