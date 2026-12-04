@@ -152,6 +152,15 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 console.warn('No se pudo cancelar la suscripción Push al cerrar sesión:', err);
             }
+            // Sincronizar el token CSRF desde el meta antes de submit() programático
+            // (el método .submit() no dispara el evento 'submit' de footer.php).
+            if (window.CSRF_HEADER_NAME && window.CSRF_TOKEN_NAME) {
+                const csrfMeta = document.querySelector('meta[name="' + window.CSRF_HEADER_NAME + '"]');
+                const csrfInput = logoutForm.querySelector('input[name="' + window.CSRF_TOKEN_NAME + '"]');
+                if (csrfMeta && csrfInput) {
+                    csrfInput.value = csrfMeta.getAttribute('content');
+                }
+            }
             logoutForm.dataset.pushUnsubscribed = '1';
             logoutForm.submit();
         });
