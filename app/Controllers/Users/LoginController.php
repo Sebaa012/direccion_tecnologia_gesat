@@ -4,16 +4,19 @@ namespace App\Controllers\Users;
 
 use CodeIgniter\Controller;
 use App\Models\UserModel;
+use App\Models\SessionLogsModel;
 
 class LoginController extends Controller
 {
     protected $userModel;
+    protected $sessionLogsModel;
 
     public function __construct()
     {
         helper('form');
         helper('url');
         $this->userModel = new UserModel();
+        $this->sessionLogsModel = new SessionLogsModel();
     }
 
     public function viewLogin()
@@ -29,7 +32,7 @@ class LoginController extends Controller
             return redirect()->to('/login?error=1');
         } else {
             $usuario = $this->userModel->login($cedula, $password);
-            log_message('debug', 'Controller: Usuario Logueado: ' . json_encode($usuario));
+            //log_message('debug', 'Controller: Usuario Logueado: ' . json_encode($usuario));
             if ($usuario == null || $usuario == false) {
                 return redirect()->to('/login?error=2');
             } else if ($usuario != null && $usuario != false) {
@@ -46,6 +49,13 @@ class LoginController extends Controller
                     'url'     => ($usuario['rol'] === 'TECNICO') ? '/tickets/mytickets' : '/dashboard',
                     'tag'     => 'login-user-' . $usuario['id_usuario'],
                 ]);
+                $nombre_completo = $usuario['nombre_u'] . ' ' . $usuario['apellido_u'];
+                $this->sessionLogsModel->setSessionLog($usuario['id_usuario'], $nombre_completo, $usuario['rol']);
+
+                $id_session = $this->sessionLogsModel->getSessionId($usuario['id_usuario']);
+                $session->set('id_session', $id_session);
+
+
 
                 if($usuario['rol']== 'ADMINISTRADOR'){
                     return redirect()->to('/dashboard');
@@ -64,6 +74,7 @@ class LoginController extends Controller
             (new \App\Models\PushSubscriptionModel())->deleteByUserId((int) $idUsuario);
         }
         $logout = $this->userModel->logout($session->get('cedula'));
+        //$this->sessionLogsModel->
         $session->destroy();
         return redirect()->to('/login');
     }

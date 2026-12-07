@@ -24,13 +24,14 @@
 
 <body class="bg-light">
 
+
+
     <?php if (session()->get('rol') != null) { ?>
         <?= $this->include('Layout/navbar') ?>
-        
+
     <?php } ?>
-   
+
 <main>
         <?= $this->renderSection('content') ?>
     </main>
 <?= $this->include('Layout/footer') ?>
-    
