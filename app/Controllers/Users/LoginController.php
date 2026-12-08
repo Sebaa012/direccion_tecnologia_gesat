@@ -53,9 +53,10 @@ class LoginController extends Controller
                 $this->sessionLogsModel->setSessionLog($usuario['id_usuario'], $nombre_completo, $usuario['rol']);
 
                 $id_session = $this->sessionLogsModel->getSessionId($usuario['id_usuario']);
+                //var_dump($id_session); die();
                 $session->set('id_session', $id_session);
-
-
+                //var_dump($id_session[0]);die();
+                //log_message('debug', 'Controllerr Login ID Session: ' . json_encode($session->get('id_session')));
 
                 if($usuario['rol']== 'ADMINISTRADOR'){
                     return redirect()->to('/dashboard');
@@ -74,7 +75,7 @@ class LoginController extends Controller
             (new \App\Models\PushSubscriptionModel())->deleteByUserId((int) $idUsuario);
         }
         $logout = $this->userModel->logout($session->get('cedula'));
-        //$this->sessionLogsModel->
+        $this->sessionLogsModel->setSessionUnlog($session->get('id_session'));
         $session->destroy();
         return redirect()->to('/login');
     }
