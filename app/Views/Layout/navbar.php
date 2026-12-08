@@ -1,29 +1,29 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#">GESAT</a>
+        <a class="navbar-brand text-primary" href="#">GESAT</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
-                
+
                 <?php if (session()->get('rol') == 'ADMINISTRADOR') { ?>
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="<?= base_url('/dashboard') ?>">Tickets</a>
+                        <a class="nav-link active" aria-current="page" href="<?= base_url('/dashboard') ?>"><i class="fa-solid fa-ticket"></i> Tickets</a>
                     </li>
-                    
+
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/tickets/pendientes') ?>">Pendientes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('reportes') ?>">Reportes</a>
+                        <a class="nav-link" href="<?= base_url('/tickets/pendientes') ?>"><i class="fa-solid fa-bell-concierge"></i> Pendientes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('administration') ?>">Administrar Usuarios</a>
+                        <a class="nav-link" href="<?= base_url('reportes') ?>"><i class="fa-solid fa-newspaper"></i> Reportes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= base_url('administration') ?>"><i class="fa-solid fa-users"></i> Administrar Usuarios</a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>">Mis Tickets</a>
+                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>"><i class="fa-solid fa-exclamation"></i>Mis Tickets</a>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">
