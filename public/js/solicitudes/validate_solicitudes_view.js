@@ -1,5 +1,7 @@
 $(document).ready(function () {
 
+  $("#form_container, #btn_return").hide().fadeIn(1000);
+
     function validar() {
 
 

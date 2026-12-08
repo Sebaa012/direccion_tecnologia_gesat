@@ -11,7 +11,7 @@
 
 <div class="row text-center mt-4">
     <div class="col-md-12">
-        <a href="<?php echo base_url('/') ?>" class="btn btn-primary mb-3 bg-white text-primary border border-primary shadow"><i class="fa-solid fa-arrow-left"></i>Volver a la página principal</a>
+        <a href="<?php echo base_url('/') ?>" class="btn btn-primary mb-3 bg-white text-primary border border-primary shadow" id="btn_return"><i class="fa-solid fa-arrow-left"></i>Volver a la página principal</a>
     </div>
 </div>
 
@@ -26,7 +26,7 @@
 
 <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-7">
-        <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0" id="form_container">
             <div class="card-body p-4">
                 <h1 class="card-title text-center h3 mb-1">Solicitud de Soporte</h1>
                 <h2 class="text-center text-muted h6 mb-4">Reportar una falla</h2>
@@ -42,7 +42,8 @@
                             'Equipo no enciende' => 'Equipo no enciende',
                             'Office no funciona' => 'Office no funciona',
                             'Problema de impresora' => 'Problema de impresora',
-                            'Teléfono sin conexión' => 'Teléfono sin conexión'
+                            'Falla de Teléfono IP' => 'Falla de Teléfono IP',
+                            'SIGESP' => 'SIGESP'
                         ], '', ['class' => 'form-select', 'id' => 'tipo_solicitud', 'required' => true, 'placeholder' => 'Seleccione el tipo de solicitud']); ?>
                     </div>
                 </div>
