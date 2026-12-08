@@ -1,4 +1,5 @@
 $(document).ready(function () {
+    $(".container").hide().fadeIn(800);
 
     function validar() {
         console.log("función de validación");

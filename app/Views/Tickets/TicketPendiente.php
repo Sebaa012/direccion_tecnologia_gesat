@@ -76,7 +76,7 @@
                         <?php endif;?>
                     </table>
                     <?php if (!empty($solicitudes)): ?>
-                        <div class="modal" id="modal-asignar">
+                        <div class="modal fade" id="modal-asignar">
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <form id="form-asignar" action="<?= base_url('tickets/reasignar') ?>" method="post">

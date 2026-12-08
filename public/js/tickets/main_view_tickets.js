@@ -1,6 +1,8 @@
 $(function () {
     console.log('Módulo de Tickets - AJAX');
 
+  $(".container, #title").hide().fadeIn(1000);
+
     function csrfMeta() {
         return $('meta[name="X-CSRF-TOKEN"]');
     }

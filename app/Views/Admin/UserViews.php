@@ -61,3 +61,11 @@
     </div>
 </div>
 <?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+    $(document).ready(function () {
+        $(".container").hide().fadeIn(800);
+    });
+</script>
+<?= $this->endSection() ?>

@@ -1,4 +1,5 @@
 $(function(){
+    $("main").hide().fadeIn(800);
 
     function modalAsignar() {
         return bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-asignar'));

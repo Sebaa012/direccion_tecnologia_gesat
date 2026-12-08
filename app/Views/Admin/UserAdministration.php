@@ -61,7 +61,7 @@
 
 </div>
 
-<div class="modal" id="modal-actualizar">
+<div class="modal fade" id="modal-actualizar">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-warning text-dark">
@@ -83,7 +83,7 @@
     </div>
 </div>
 
-<div class="modal" id="modal-eliminar">
+<div class="modal fade" id="modal-eliminar">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">

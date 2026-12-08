@@ -65,3 +65,11 @@
 </div>
 
 <?php echo $this->endSection(); ?>
+
+<?php echo $this->section('scripts'); ?>
+<script>
+    $(document).ready(function () {
+        $("main").hide().fadeIn(800);
+    });
+</script>
+<?php echo $this->endSection(); ?>

@@ -32,7 +32,7 @@
         </div>
     <?php } ?>
 
-    <div class="row justify-content-center">
+    <div class="row justify-content-center" id="title">
         <div class="col">
             <h1 class="text-center fw-bold">Tickets Asignados</h1>
             <p class="text-center text-secondary fw-bold border-bottom">Elija el requerimiento a atender</p>
@@ -65,7 +65,7 @@
     </div>
 
     <!-- Modal Resolver Ticket -->
-    <div class="modal" id="modal-resolve">
+    <div class="modal fade" id="modal-resolve">
         <div class="modal-dialog">
             <div class="modal-content">
                 <form id="form-resolve" method="post">
@@ -90,7 +90,7 @@
     </div>
 
     <!-- Modal No Resuelto / Escalar Ticket -->
-    <div class="modal" id="modal-escalate">
+    <div class="modal fade" id="modal-escalate">
         <div class="modal-dialog">
             <div class="modal-content">
                 <form id="form-escalate" method="post">

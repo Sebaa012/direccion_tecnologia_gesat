@@ -7,14 +7,14 @@
     </script>
 <?php } ?>
 
-<?php 
+<?php
 if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
     <div class="alert alert-success" role="alert">Solicitud asignada correctamente</div>
 <?php } ?>
 
 <div class="mt-2">
     <div class="row justify-content-center">
-        <div class="col">
+        <div class="col" id="title">
             <h1 class="text-center fw-bold">Tickets Disponibles</h1>
             <p class="text-center text-secondary fw-bold border-bottom">Elija el requerimiento a atender</p>
         </div>
@@ -76,7 +76,7 @@ if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
         </div>
     </div>
 
-<div class="modal" id="modal-asignar">
+<div class="modal fade" id="modal-asignar">
     <div class="modal-dialog">
         <div class="modal-content">
             <form id="form-asignar" action="<?= base_url('tickets/asignar') ?>" method="post">

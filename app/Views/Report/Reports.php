@@ -31,7 +31,7 @@
             </div>
 </div>
 
-<div class="modal" id="modal-historial">
+<div class="modal fade" id="modal-historial">
     <div class="modal-dialog">
         <div class="modal-content">
             <form id="form-historial" method="post" action="<?=base_url('/reportes/historial');?>" target="_blank">
