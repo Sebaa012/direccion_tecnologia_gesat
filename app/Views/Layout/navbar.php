@@ -9,21 +9,21 @@
 
                 <?php if (session()->get('rol') == 'ADMINISTRADOR') { ?>
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="<?= base_url('/dashboard') ?>"><i class="fa-solid fa-ticket"></i> Tickets</a>
+                        <a class="nav-link" aria-current="" href="<?= base_url('/dashboard') ?>" id="elem1"><i class="fa-solid fa-ticket"></i> Tickets</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/tickets/pendientes') ?>"><i class="fa-solid fa-bell-concierge"></i> Pendientes</a>
+                        <a class="nav-link" aria-current="" href="<?= base_url('/tickets/pendientes') ?>" id="elem2"><i class="fa-solid fa-bell-concierge"></i> Pendientes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('reportes') ?>"><i class="fa-solid fa-newspaper"></i> Reportes</a>
+                        <a class="nav-link" aria-current="" href="<?= base_url('reportes') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i> Reportes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('administration') ?>"><i class="fa-solid fa-users"></i> Administrar Usuarios</a>
+                        <a class="nav-link" aria-current="" href="<?= base_url('administration') ?>" id="elem3"><i class="fa-solid fa-users"></i> Administrar Usuarios</a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>"><i class="fa-solid fa-exclamation"></i>Mis Tickets</a>
+                    <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>"><i class="fa-solid fa-exclamation" id="elem4"></i>Mis Tickets</a>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">
@@ -42,3 +42,6 @@
         </div>
     </div>
 </nav>
+<?= $this->section('scripts') ?>
+<script src="<?= base_url('js/navbar.js') ?>"></script>
+<?= $this->endSection(); ?>
