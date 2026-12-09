@@ -22,7 +22,7 @@ class UserModel extends Model
 
     public function getUsuario()
     {
-        $usuario = $this->db->query("SELECT * FROM $this->table")->getResultArray();
+        $usuario = $this->db->query("SELECT * FROM $this->table WHERE habilitado = 1")->getResultArray();
         return $usuario;
     }
 
@@ -46,11 +46,15 @@ class UserModel extends Model
 
         $hash_password = $hash_password['password'];
 
-    
-        $usuario = $this->db->query("SELECT id_usuario,cedula,nombre_u,apellido_u,correo_electronico,rol FROM $this->table WHERE cedula = ?", [$cedula])->getRowArray();
+
+        $usuario = $this->db->query("SELECT id_usuario,cedula,nombre_u,apellido_u,correo_electronico,rol, habilitado FROM $this->table WHERE cedula = ?", [$cedula])->getRowArray();
 
         if (empty($usuario)) {
             return false;
+        }
+
+        if ($usuario['habilitado'] == 0){
+            return 'INHABILITADO';
         }
 
         if (password_verify($password, $hash_password)) {
@@ -79,7 +83,7 @@ class UserModel extends Model
 
      public function getUser($id_usuario)
     {
-        return $this->find($id_usuario);
+        return $this->find($id_usuario)->where('habilitado', '1');
     }
 
     public function updateUser($id_usuario, $data)
@@ -89,7 +93,8 @@ class UserModel extends Model
 
     public function deleteUser($id_usuario)
     {
-        return $this->delete($id_usuario);
+        return $this->db->query("
+            UPDATE {$this->table} SET habilitado = 0 WHERE id_usuario = ?
+        ", [$id_usuario]);
     }
 }
-

@@ -64,7 +64,7 @@ class SolicitudModel extends Model
             FROM {$this->table} s
             INNER JOIN bitacoras.asignaciones a ON s.id_solicitud = a.id_solicitud
             INNER JOIN autenticacion.usuarios u ON a.tecnico = u.id_usuario
-            WHERE a.estado = 'NO RESUELTO'"
+            WHERE a.estado IN ('NO RESUELTO', 'PENDIENTE')"
         )->getResultArray();
         return $solicitudes;
     }

@@ -8,6 +8,8 @@
     </script>
 <?php } ?>
 
+
+
 <div class="row text-center mt-4">
     <div class="col-md-12">
         <a href="<?php echo base_url('/') ?>" class="btn btn-primary mb-3 bg-white text-primary border border-primary shadow"><i class="fa-solid fa-arrow-left"></i>Volver a la página principal</a>
@@ -19,11 +21,17 @@
 
     <div class="card col-md-4 mt-4 py-4 shadow-lg">
         <div class="card-body">
-            <?php if (isset($_GET['error']) && $_GET['error'] == 1): ?>
-                <div class="alert alert-danger"><?php echo "Usuario o contraseña vacíos" ?></div>
-            <?php elseif (isset($_GET['error']) && $_GET['error'] == 2): ?>
-                <div class="alert alert-danger"><?php echo "Usuario o contraseña inválidos" ?></div>
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
             <?php endif ?>
+
+            <?php if (session()->getFlashdata('down')): ?>
+
+                <div class="alert alert-danger text-danger">
+                    <?= esc(session()->getFlashdata('down'))?>
+                </div>
+
+            <?php endif; ?>
 
             <h1 class=" card-title text-center"> Login </h1>
             <p class="card-text text-center">Inicie sesión</p>

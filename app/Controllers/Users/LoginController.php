@@ -29,12 +29,17 @@ class LoginController extends Controller
         $cedula = $this->request->getPost('cedula');
         $password = $this->request->getPost('password');
         if ($cedula == null || $password == null) {
-            return redirect()->to('/login?error=1');
+            session()->setFlashdata('error', 'Usuario o contraseña vacíos');
+            return redirect()->to('/login');
         } else {
             $usuario = $this->userModel->login($cedula, $password);
             //log_message('debug', 'Controller: Usuario Logueado: ' . json_encode($usuario));
             if ($usuario == null || $usuario == false) {
-                return redirect()->to('/login?error=2');
+                session()->setFlashdata('error', 'Usuario o contraseña inválidos');
+                return redirect()->to('/login');
+            } else if ($usuario == 'INHABILITADO') {
+                session()->setFlashdata('down', 'El usuario se encuentra inhabilitado');
+                return redirect()->to('/login');
             } else if ($usuario != null && $usuario != false) {
                 $session = \Config\Services::session();
                 $session->set($usuario);
