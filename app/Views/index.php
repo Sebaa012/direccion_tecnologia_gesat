@@ -14,11 +14,19 @@
 <?php } ?>
 
 
-    <div class="text-center mb-5 bg-primary py-5 mb-5">
+    <div class="text-center bg-light border border-botton mb-5">
         <div class="container">
-            <!-- <img src="img/logo.jpg" alt="" class="rounded" height="100px" width="100px">-->
-            <h1 class="text-white fw-bold">Bienvenido</h1>
-            <p class="fw-bold fs-5">Sistema de Gestión de Soporte y Apoyo Técnico (GESAT).</p>
+            <!-- <img src="img/logo.png" alt="" class="rounded" height="100px" width="100px">-->
+            <div class="row py-3 align-items-center">
+                <div class="col-12 col-md-3 text-center text-md-start mb-2 mb-md-0">
+                    <img src="img/logo_alcaldia.png" alt="Logo Alcaldía" class="rounded" height="100" width="100">
+                </div>
+                <div class="col-12 col-md-6">
+                    <h1 class="text-dark fw-bold mb-1">Bienvenido</h1>
+                    <p class="fw-bold fs-5 mb-0">Sistema de Gestión de Soporte y Apoyo Técnico (GESAT).</p>
+                </div>
+                <div class="d-none d-md-block col-md-3"></div>
+            </div>
         </div>
     </div>
 
