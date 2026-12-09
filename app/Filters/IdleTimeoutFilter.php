@@ -2,6 +2,7 @@
 
 namespace App\Filters;
 
+use App\Models\SessionLogsModel;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -10,9 +11,11 @@ use App\Models\UserModel;
 class IdleTimeoutFilter implements FilterInterface
 {
     protected $userModel;
+    protected $sessionLogsModel;
 
     public function __construct(){
         $this->userModel = new UserModel();
+        $this->sessionLogsModel = new SessionLogsModel();
     }
 
     public function before(RequestInterface $request, $arguments = null)
@@ -29,6 +32,7 @@ class IdleTimeoutFilter implements FilterInterface
                     (new \App\Models\PushSubscriptionModel())->deleteByUserId((int) $idUsuario);
                 }
                 $this->userModel->logout($session->get('cedula'));
+                $this->sessionLogsModel->setSessionUnlog($session->get('id_session'));
                 $session->destroy();
                 return redirect()->to('/login');
             }
