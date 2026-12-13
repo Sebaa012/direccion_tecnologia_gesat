@@ -16,13 +16,14 @@ class UserModel extends Model
         'correo_electronico',
         'password',
         'rol',
-        'activo'
+        'activo',
+        'habilitado'
     ];
 
 
     public function getUsuario()
     {
-        $usuario = $this->db->query("SELECT * FROM $this->table WHERE habilitado = 1")->getResultArray();
+        $usuario = $this->db->query("SELECT id_usuario, cedula, nombre_u, apellido_u, correo_electronico, habilitado, activo FROM $this->table WHERE habilitado = 1")->getResultArray();
         return $usuario;
     }
 
@@ -81,7 +82,7 @@ class UserModel extends Model
         $this->db->table($this->table)->update(['activo' => '0'], ['cedula' => $cedula]);
     }
 
-     public function getUser($id_usuario)
+     public function getUserState($id_usuario)
     {
         return $this->find($id_usuario)->where('habilitado', '1');
     }
@@ -91,7 +92,7 @@ class UserModel extends Model
         return $this->update($id_usuario, $data);
     }
 
-    public function deleteUser($id_usuario)
+    public function disableUser($id_usuario)
     {
         return $this->db->query("
             UPDATE {$this->table} SET habilitado = 0 WHERE id_usuario = ?

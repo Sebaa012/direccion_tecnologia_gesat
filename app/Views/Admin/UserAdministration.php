@@ -93,7 +93,7 @@
             <div class="modal-body">
                 <div class="form-check">
                     <?php foreach ($usuarios as $usuario): ?>
-                        <form action="<?= base_url('administration/deleteUser/' . $usuario['id_usuario']) ?>" method="post" class="d-flex justify-content-between align-items-center border p-2 rounded mb-2">
+                        <form action="<?= base_url('administration/disableUser/' . $usuario['id_usuario']) ?>" method="post" class="d-flex justify-content-between align-items-center border p-2 rounded mb-2">
                         <?= csrf_field() ?>
 
                         <?= $usuario['nombre_u'] . " " . $usuario['apellido_u'] ?>

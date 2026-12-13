@@ -92,9 +92,9 @@ public function userAdministration()
         return redirect()->to('administration');
     }
 
-    public function deleteUser($id_usuario)
+    public function disableUser($id_usuario)
     {
-        $this->userModel->deleteUser($id_usuario);
+        $this->userModel->disableUser($id_usuario);
         return redirect()->to('administration');
     }
 }
