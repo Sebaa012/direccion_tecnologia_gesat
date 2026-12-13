@@ -16,14 +16,14 @@
                         <a class="nav-link" aria-current="" href="<?= base_url('/tickets/pendientes') ?>" id="elem2"><i class="fa-solid fa-bell-concierge"></i> Pendientes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="" href="<?= base_url('reportes') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i> Reportes</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link" aria-current="" href="<?= base_url('administration') ?>" id="elem3"><i class="fa-solid fa-users"></i> Administrar Usuarios</a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('/tickets/mytickets') ?>"><i class="fa-solid fa-exclamation" id="elem4"></i>Mis Tickets</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="" href="<?= base_url('reportes') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i> Reportes</a>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">
