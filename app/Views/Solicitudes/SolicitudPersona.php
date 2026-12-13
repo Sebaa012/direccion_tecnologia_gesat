@@ -16,8 +16,8 @@
 </div>
 
 <div class="row justify-content-center py-4">
-    <?php if (isset($_GET['solicitud']) && $_GET['solicitud'] == 1) { ?>
-        <div class="col-12 col-md-8 col-lg-7 alert alert-success" role="alert">Solicitud enviada correctamente</div>
+    <?php if (session()->getFlashdata('success')) { ?>
+        <div class="col-12 col-md-8 col-lg-7 alert alert-success" role="alert"><?= esc(session()->getFlashdata('success')) ?></div>
     <?php } ?>
     <?php if (isset($_GET['error']) && $_GET['error'] == 1) { ?>
         <div class="col-12 col-md-8 col-lg-7 alert alert-danger" role="alert">Error al enviar la solicitud</div>

@@ -29,8 +29,13 @@ class SolicitudModel extends Model
 
         $solicitud = $this->db->table($this->table)->insert($data);
 
+        $re_solicitud = $this->db->query("SELECT id_solicitud, tipo_solicitud, descripcion
+            FROM {$this->table} WHERE nombre_solicitante = ? ORDER BY fecha_soli DESC LIMIT 1
+        ", [$data['nombre_solicitante']])->getResultArray();
+        //var_dump($re_solicitud);die();
+
         if ($solicitud) {
-            return true;
+            return $re_solicitud;
         } else {
             // Log del error
             log_message('error', 'Error al insertar: ' . $this->db->error());

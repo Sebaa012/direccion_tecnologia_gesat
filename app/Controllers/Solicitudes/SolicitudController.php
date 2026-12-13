@@ -42,8 +42,11 @@ class SolicitudController extends BaseController
                 'descripcion' => $this->request->getPost('descripcion'),
                 'fecha_soli' => date('Y-m-d H:i:s')
             ];
-            $this->solicitudModel->setSolicitud($data);
-            return redirect()->to('/solicitudes?solicitud=1');
+            $re_solicitud = $this->solicitudModel->setSolicitud($data);
+            //var_dump($re_solicitud);die();
+            session()->setFlashdata('success', 'Su ticket fue asignado como el #' . $re_solicitud[0]['id_solicitud']);
+
+            return redirect()->to('/solicitudes');
         }
         return redirect()->to('/solicitudes?error=1');
     }
