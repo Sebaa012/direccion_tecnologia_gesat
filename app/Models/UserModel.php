@@ -23,7 +23,7 @@ class UserModel extends Model
 
     public function getUsuario()
     {
-        $usuario = $this->db->query("SELECT id_usuario, cedula, nombre_u, apellido_u, correo_electronico, habilitado, activo FROM $this->table WHERE habilitado = 1")->getResultArray();
+        $usuario = $this->db->query("SELECT id_usuario, cedula, nombre_u, apellido_u, correo_electronico, habilitado, activo, rol FROM $this->table WHERE habilitado = 1")->getResultArray();
         return $usuario;
     }
 

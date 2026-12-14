@@ -10,7 +10,7 @@
 
 <div class="mt-2">
 
-    <?php 
+    <?php
     if (isset($_GET['reasign']) && $_GET['reasign'] == 1) { ?>
         <div class="row justify-content-center">
             <div class="col d-flex justify-content-center">
@@ -39,6 +39,7 @@
                     <table class="table table-hover table-bordered">
                         <thead class="table-warning">
                             <tr class="table-warning text-white">
+                                <th>ID</th>
                                 <th>Encargado</th>
                                 <th>Detalle</th>
                                 <th>Departamento</th>
@@ -46,19 +47,20 @@
                                 <th>Solicitante</th>
                                 <th>Estado</th>
                                 <th>Reasignar</th>
-                                
+
                             </tr>
                         </thead>
                         <tbody id="ticket-list">
                             <?php if(!empty($solicitudes)): ?>
                             <?php foreach ($solicitudes as $solicitud) : ?>
                             <tr>
+                                <td><?php echo $solicitud['id_solicitud'] ?></td>
                                 <td><?php echo $solicitud['nombre_tecnico'] ?></td>
                                 <td><?php echo $solicitud['desc_resolucion']?></td>
                                 <td><?php echo $solicitud['departamento'] ?></td>
                                 <td><?php echo $solicitud['tipo_solicitud'] ?></td>
                                 <td><?php echo $solicitud['solicitante'] ?></td>
-                                <td><?php echo $solicitud['estado'] ?></td> 
+                                <td><?php echo $solicitud['estado'] ?></td>
                                 <td>
                                     <div class="d-flex gap-2 align-items-center">
                                         <button type="button" class="btn btn-warning btn-reasignar" data-id-solicitud="<?= $solicitud['id_solicitud'] ?>">
