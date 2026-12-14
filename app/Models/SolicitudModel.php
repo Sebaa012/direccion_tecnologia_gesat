@@ -80,10 +80,13 @@ class SolicitudModel extends Model
 
     public function getBitacoraSolicitudes($fecha_hoy){
         $bitacora = $this->db->query(
-            "SELECT departamento, tipo_solicitud, estado
-                FROM {$this->table}
+            "SELECT s.departamento, s.tipo_solicitud, a.estado, s.descripcion, CONCAT(u.nombre_u, ' ', u.apellido_u) AS tecnico
+                FROM {$this->table} s
+                JOIN bitacoras.asignaciones a ON a.id_solicitud = s.id_solicitud
+                JOIN autenticacion.usuarios u ON u.id_usuario = a.tecnico
                 WHERE fecha_soli >= (?::timestamp - INTERVAL '8 hours')
-                ORDER BY id_solicitud",
+                AND a.estado IN ('RESUELTO', 'NO RESUELTO', 'ASIGNADO', 'REASIGNADO')
+                ORDER BY s.id_solicitud",
             [$fecha_hoy]
         )->getResultArray();
 

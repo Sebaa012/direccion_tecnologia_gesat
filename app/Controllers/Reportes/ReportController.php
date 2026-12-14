@@ -46,33 +46,37 @@ class ReportController extends BaseController
 
         // Contenido del reporte
         $html = '<h1>Bitácora</h1>';
-        $html .= '<p>Fecha: ' . date('Y-m-d H:i:s') . ' Emisor: ' . session()->get('nombre_u') . ' ' . session()->get('apellido_u') . '</p>';
-        $html .= '<h2>Solicitudes Atendidas</h2>';
+        $html .= '<p>Fecha: ' . date('H:i d-m-Y') . ' Emisor: ' . session()->get('nombre_u') . ' ' . session()->get('apellido_u') . '</p>';
+        $html .= '<h2 style="color: green;">Solicitudes Atendidas</h2>';
         $html .= '<table border="1" cellpadding="5">';
-        $html .= '<tr><th>Departamento</th><th>Tipo de Solicitud</th></tr>';
+        $html .= '<tr style="color: white; background-color: green;"><th>Departamento</th><th>Tipo de Solicitud</th><th>Descripción</th><th>Técnico</th></tr>';
 
         foreach ($bitacora as $solicitud) {
             if($solicitud['estado'] == 'RESUELTO')
             {
-                $style = ' background-color: #d4edda;'; // Color verde para solicitudes resueltas
-                $html .= '<tr style="' . $style . '">';
+                $style = ''; // Color verde para solicitudes resueltas
+                $html .= '<tr >';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['departamento'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['tipo_solicitud'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['tecnico'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '</tr>';
             }
         }
 
         $html .= '</table>';
 
-        $html .= '<h2>Solicitudes Pendientes</h2>';
+        $html .= '<h2 style="color: red;">Solicitudes Pendientes</h2>';
         $html .= '<table border="1" cellpadding="5">';
-        $html .= '<tr><th>Departamento</th><th>Tipo de Solicitud</th></tr>';
+        $html .= '<tr style="color: white; background-color: red;"><th>Departamento</th><th>Tipo de Solicitud</th><th>Descripción</th><th>Técnico</th></tr>';
         foreach ($bitacora as $solicitud) {
-            if($solicitud['estado'] == 'PENDIENTE')
+            if($solicitud['estado'] == 'PENDIENTE' || $solicitud['estado'] == 'NO RESUELTO' || $solicitud['estado'] == 'REASIGNADO')
             {
-                $html .= '<tr style="background-color: red;">';
+                $html .= '<tr>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['departamento'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['tipo_solicitud'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                $html .= '<td>' . htmlspecialchars((string) ($solicitud['tecnico'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '</tr>';
             }
         }
