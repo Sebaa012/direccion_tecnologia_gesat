@@ -25,13 +25,6 @@ $(document).ready(function () {
             return false;
         }
 
-        if (document.getElementById("telefono").value.length < 11) {
-            $("#telefono").addClass("is-invalid");
-            $("#telefono").after($("<span class='error text-danger'>Su teléfono no puede ser menor a 11 caracteres</span>"));
-            event.preventDefault();
-            return false;
-        }
-
         if (document.getElementById("descripcion").value.length < 10) {
             $("#descripcion").addClass("is-invalid");
             $("#descripcion").after($("<span class='error text-danger'>Su descripción no puede ser menor a 10 caracteres</span>"));
