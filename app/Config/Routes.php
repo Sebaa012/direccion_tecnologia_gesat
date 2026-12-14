@@ -13,6 +13,7 @@ $routes->post('/Users/LoginController/login', 'Users\LoginController::login');
 $routes->get('/dashboard', 'Solicitudes\SolicitudController::dashboard');
 $routes->get('/solicitudes', 'Solicitudes\SolicitudController::solicitudes');
 $routes->post('/saveSolicitud', 'Solicitudes\SolicitudController::setSolicitud');
+$routes->get('/solicitud/pdf_ticket/(:num)', 'Reportes\ReportController::pdfTicket/$1');
 
 $routes->get('/reportes', 'Reportes\ReportController::reportView');
 $routes->get('/reportes/bitacora', 'Reportes\ReportController::generateReportBitacoras');

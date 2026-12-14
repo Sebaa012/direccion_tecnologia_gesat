@@ -29,9 +29,9 @@ class SolicitudModel extends Model
 
         $solicitud = $this->db->table($this->table)->insert($data);
 
-        $re_solicitud = $this->db->query("SELECT id_solicitud, tipo_solicitud, descripcion
+        $re_solicitud = $this->db->query("SELECT id_solicitud, nombre_solicitante, tipo_solicitud, descripcion, fecha_soli
             FROM {$this->table} WHERE nombre_solicitante = ? ORDER BY fecha_soli DESC LIMIT 1
-        ", [$data['nombre_solicitante']])->getResultArray();
+        ", [$data['nombre_solicitante']])->getRowArray();
         //var_dump($re_solicitud);die();
 
         if ($solicitud) {
@@ -60,6 +60,10 @@ class SolicitudModel extends Model
     public function getSolicitudes(){
         $solicitudes = $this->db->table($this->table)->where('estado', 'PENDIENTE')->orderBy('fecha_soli', 'DESC')->get();
         return $solicitudes->getResultArray();
+    }
+
+    public function getSolicitud($id_solicitud){
+        return $this->db->query("SELECT * FROM {$this->table} WHERE id_solicitud = ?", [$id_solicitud])->getRowArray();
     }
 
 

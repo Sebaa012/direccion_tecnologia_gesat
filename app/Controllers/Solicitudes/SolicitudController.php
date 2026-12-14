@@ -44,8 +44,8 @@ class SolicitudController extends BaseController
             ];
             $re_solicitud = $this->solicitudModel->setSolicitud($data);
             //var_dump($re_solicitud);die();
-            session()->setFlashdata('success', 'Su ticket fue asignado como el #' . $re_solicitud[0]['id_solicitud']);
-
+            session()->setFlashdata('success', 'Su ticket fue asignado como el #' . $re_solicitud['id_solicitud']);
+            session()->set('id_solicitud', $re_solicitud['id_solicitud']);
             return redirect()->to('/solicitudes');
         }
         return redirect()->to('/solicitudes?error=1');

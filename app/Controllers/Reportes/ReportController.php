@@ -4,6 +4,7 @@ namespace App\Controllers\Reportes;
 
 use App\Controllers\BaseController;
 use App\Models\SolicitudModel;
+use CodeIgniter\I18n\Time;
 use TCPDF;
 
 
@@ -159,8 +160,40 @@ class ReportController extends BaseController
         exit;
     }
 
+    public function pdfTicket($id_solicitud){
+        $data = $this->solicitudModel->getSolicitud($id_solicitud);
+        $tam_pagina = array(125, 145);
+        $pdf = new TCPDF('P', 'mm', $tam_pagina, true, 'UTF-8', false);
+        $pdf->SetCreator(PDF_CREATOR);
+        $pdf->SetAuthor('Tu Nombre');
+        $pdf->SetTitle('Ticket #' . $id_solicitud);
+        $pdf->SetHeaderData('', 0, 'Comprobante de Solicitud de Soporte', '');
+        $pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
+        $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+        $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+        $pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
+        $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
+        $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
+        $pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
+        $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
+        $pdf->AddPage();
 
+        $html = '<h1 align="center">Su ticket es el número #' . htmlspecialchars((string) ($id_solicitud)). '</h1>';
+        $html .= '<h4>Su solicitud va a ser atendida, aguarde a la espera del soporte.</h4>';
+        $html .= '<ul><li>ID: ' .$data['id_solicitud'] . "</li>";
+        $html .= '<li>Tipo de solicitud: ' .$data['tipo_solicitud'] . "</li>";
+        $html .= '<li>Fecha de Solicitud: ' . Time::parse($data['fecha_soli'])->format('H:i d-m-Y') . "</li>";
+        $html .= '<li>Solicitante: ' .$data['nombre_solicitante'] . "</li></ul>";
+
+        $pdf->SetFont('helvetica', '', 11);
+
+        $pdf->writeHTML($html, true, false, true, false, '');
+
+        $pdf->Output('ticket_solicitud_'. $data['id_solicitud'] .'.pdf', 'I');
+        exit;
+    }
 
 }
+
 
 ?>
