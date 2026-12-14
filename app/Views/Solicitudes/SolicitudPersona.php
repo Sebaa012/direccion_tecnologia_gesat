@@ -50,7 +50,8 @@
                             'Office no funciona' => 'Office no funciona',
                             'Problema de impresora' => 'Problema de impresora',
                             'Falla de Teléfono IP' => 'Falla de Teléfono IP',
-                            'SIGESP' => 'SIGESP'
+                            'SIGESP' => 'SIGESP',
+                            'Otros' => 'Otros'
                         ], '', ['class' => 'form-select', 'id' => 'tipo_solicitud', 'required' => true, 'placeholder' => 'Seleccione el tipo de solicitud']); ?>
                     </div>
                 </div>
