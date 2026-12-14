@@ -2,11 +2,11 @@
 
 namespace App\Controllers\Users;
 
-use CodeIgniter\Controller;
+use App\Controllers\BaseController;
 use App\Models\UserModel;
 use App\Models\SessionLogsModel;
 
-class LoginController extends Controller
+class LoginController extends BaseController
 {
     protected $userModel;
     protected $sessionLogsModel;

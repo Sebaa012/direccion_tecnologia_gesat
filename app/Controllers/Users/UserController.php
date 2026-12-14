@@ -2,11 +2,11 @@
 
 namespace App\Controllers\Users;
 
-use CodeIgniter\Controller;
+use App\Controllers\BaseController;
 use App\Models\UserModel;
 
 
-class UserController extends Controller
+class UserController extends BaseController
 {
     protected $helpers = ['form', 'url'];
     protected $userModel;
@@ -53,6 +53,7 @@ public function userAdministration()
 
 
         $this->userModel->insert($data);
+        $this->registrarEvento('Registro de nuevo usuario (Cédula: ' . ($data['cedula'] ?? '') . ', Rol: ' . ($data['rol'] ?? '') . ')');
         return redirect()->to('/administration/consult');
     }
 

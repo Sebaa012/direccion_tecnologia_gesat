@@ -82,6 +82,7 @@ class ReportController extends BaseController
 
         $pdf->writeHTML($html, true, false, true, false, '');
 
+        $this->registrarEvento('Generación de reporte PDF de bitácora de solicitudes');
 
         $pdf->Output('bitacora_solicitudes.pdf', 'I');
         exit;
@@ -155,6 +156,7 @@ class ReportController extends BaseController
 
         $pdf->writeHTML($html, true, false, true, false, '');
 
+        $this->registrarEvento('Generación de reporte PDF de historial mensual (' . trim($mes_str) . ')');
 
         $pdf->Output('bitacora_solicitudes.pdf', 'I');
         exit;
@@ -188,6 +190,8 @@ class ReportController extends BaseController
         $pdf->SetFont('helvetica', '', 11);
 
         $pdf->writeHTML($html, true, false, true, false, '');
+
+        $this->registrarEvento('Generación de comprobante PDF del ticket #' . $id_solicitud);
 
         $pdf->Output('ticket_solicitud_'. $data['id_solicitud'] .'.pdf', 'I');
         exit;

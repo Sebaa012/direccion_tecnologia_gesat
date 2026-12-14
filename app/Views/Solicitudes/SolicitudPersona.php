@@ -22,7 +22,7 @@
                 <?= esc(session()->getFlashdata('success')) ?>
             </div>
             <div class="col-6 text-center">
-                <a href="<?=base_url('/solicitud/pdf_ticket/'.session()->get('id_solicitud')) ?>" class="btn btn-primary fw-bold text-white w-25"><i class="fa-solid fa-file"></i>Ticket PDF</a>
+                <a href="<?=base_url('/solicitud/pdf_ticket/'.session()->get('id_solicitud')) ?>" download class="btn btn-primary fw-bold text-white w-25"><i class="fa-solid fa-file"></i>Ticket PDF</a>
             </div>
             <?php } ?>
         <?php if (isset($_GET['error']) && $_GET['error'] == 1) { ?>

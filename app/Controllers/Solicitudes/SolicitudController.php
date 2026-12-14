@@ -44,6 +44,7 @@ class SolicitudController extends BaseController
             ];
             $re_solicitud = $this->solicitudModel->setSolicitud($data);
             //var_dump($re_solicitud);die();
+            $this->registrarEvento('Registro de nueva solicitud #' . ($re_solicitud['id_solicitud'] ?? ''));
             session()->setFlashdata('success', 'Su ticket fue asignado como el #' . $re_solicitud['id_solicitud']);
             session()->set('id_solicitud', $re_solicitud['id_solicitud']);
             return redirect()->to('/solicitudes');
@@ -116,6 +117,8 @@ class SolicitudController extends BaseController
             'tag'     => 'ticket-asignado-' . $idSolicitud,
         ]);
 
+        $this->registrarEvento('Asignación de ticket #' . $idSolicitud . ' a técnico(s): ' . implode(', ', $idUsuarios));
+
         return $this->response->setJSON([
             'status' => 'success',
             'message' => 'Ticket en atención',
@@ -166,6 +169,8 @@ class SolicitudController extends BaseController
             'url'     => '/tickets/mytickets',
             'tag'     => 'ticket-reasignado-' . $id_solicitud,
         ]);
+
+        $this->registrarEvento('Reasignación de ticket #' . $id_solicitud . ' a técnico(s): ' . implode(', ', $id_usuarios));
 
         return redirect()->to('/tickets/pendientes?reasign=1');
     }

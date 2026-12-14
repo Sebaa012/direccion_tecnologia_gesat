@@ -7,6 +7,7 @@ use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use App\Models\EventLogModel;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -70,5 +71,37 @@ abstract class BaseController extends Controller
         $validator->setRules($rules, $messages);
         $validator->run($input);
         return $validator;
+    }
+
+    /**
+     * Registra un evento o acción en eventos.logs_eventos.
+     */
+    protected function registrarEvento(string $accion, ?string $ruta = null, $id_usuario = null, $id_session = null): void
+    {
+        try {
+            $session = $this->session ?? service('session');
+            $usuario_id = $id_usuario ?? $session->get('id_usuario');
+            $rawSession = $id_session ?? $session->get('id_session');
+
+            if (is_array($rawSession)) {
+                $rawSession = $rawSession['id_session'] ?? null;
+            }
+
+            if ($ruta === null) {
+                $path = $this->request ? $this->request->getPath() : '';
+                $ruta = '/' . ltrim((string) $path, '/');
+            }
+
+            $eventLogModel = new EventLogModel();
+            $eventLogModel->setLogEvento([
+                'fecha_evento' => date('Y-m-d H:i:s'),
+                'ruta'         => $ruta,
+                'accion'       => $accion,
+                'id_usuario'   => $id_usuario,
+                'id_session'   => $rawSession,
+            ]);
+        } catch (\Throwable $e) {
+            log_message('error', 'Error al registrar evento en logs_eventos: ' . $e->getMessage());
+        }
     }
 }
