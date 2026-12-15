@@ -25,6 +25,10 @@
                 <li class="nav-item">
                     <a class="nav-link" aria-current="" href="<?= base_url('reportes') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i> Reportes</a>
                 </li>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="" href="<?= base_url('/tickets/seguimiento') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i>Seguimiento</a>
+                </li>
             </ul>
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item mt-3 py-2 my-sm-0">

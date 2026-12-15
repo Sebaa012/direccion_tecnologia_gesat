@@ -29,6 +29,11 @@ class SolicitudController extends BaseController
         return view('Solicitudes/SolicitudPersona', ['departamentos' => $departamentos]);
     }
 
+    public function seguimiento(){
+        $departamentos = $this->departmentModel->getDepartamentos();
+        return view('Tickets/TicketSeguimiento', ['titulo' => 'Seguimiento de Tickets', 'departamentos' => $departamentos]);
+    }
+
     public function setSolicitud()
     {
         if($this->request->is('post')){

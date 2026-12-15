@@ -45,6 +45,7 @@ $routes->group(
     function ($routes) {
         $routes->post('resolve/(:num)', 'SolicitudController::resolveTicket/$1');
         $routes->post('escalar/(:num)', 'SolicitudController::escalarTicket/$1');
+        $routes->get('seguimiento', 'SolicitudController::seguimiento');
         $routes->get('mytickets', 'SolicitudController::misTickets');
         $routes->get('mytickets/listar', 'SolicitudController::listarMisTicketsAjax');
         $routes->get('listar', 'SolicitudController::listarTicketsAjax');

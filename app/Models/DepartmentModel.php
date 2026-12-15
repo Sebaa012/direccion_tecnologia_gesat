@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Models;
 
@@ -12,11 +12,11 @@ class DepartmentModel extends Model{
         'id_departamento',
         'departamento',
     ];
-    
+
     public function getDepartamentos()
     {
         $departamentos = $this->db->table($this->table);
-        $departamentos->select('*');
+        $departamentos->select('*')->orderBy('departamento', 'asc');
         return $departamentos->get()->getResultArray();
     }
 
