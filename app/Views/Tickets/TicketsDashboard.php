@@ -54,14 +54,14 @@ if (isset($_GET['asignado']) && $_GET['asignado'] == 1) { ?>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col">
-                <div class="d-grid">
-                    <table class="table table-hover table-bordered">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover table-bordered">
                         <thead class="table-dark">
                             <tr>
                                 <th>Solicitante</th>
                                 <th>Departamento</th>
-                                <th>Piso</th>
-                                <th>Requerimiento</th>
+                                <th class="d-none d-md-table-cell">Piso</th>
+                                <th class="d-none d-md-table-cell">Requerimiento</th>
                                 <th>Detalle</th>
                                 <th>Acción</th>
                             </tr>

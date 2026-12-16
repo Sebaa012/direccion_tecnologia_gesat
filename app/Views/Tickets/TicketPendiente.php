@@ -35,16 +35,16 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col">
-                <div class="d-grid">
-                    <table class="table table-hover table-bordered">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover table-bordered">
                         <thead class="table-warning">
                             <tr class="table-warning text-white">
-                                <th>ID</th>
+                                <th class="d-none d-md-table-cell">ID</th>
                                 <th>Encargado</th>
                                 <th>Detalle</th>
-                                <th>Departamento</th>
+                                <th class="d-none d-md-table-cell">Departamento</th>
                                 <th>Requerimiento</th>
-                                <th>Solicitante</th>
+                                <th class="d-none d-md-table-cell">Solicitante</th>
                                 <th>Estado</th>
                                 <th>Reasignar</th>
 
@@ -54,12 +54,12 @@
                             <?php if(!empty($solicitudes)): ?>
                             <?php foreach ($solicitudes as $solicitud) : ?>
                             <tr>
-                                <td><?php echo $solicitud['id_solicitud'] ?></td>
+                                <td class="d-none d-md-table-cell"><?php echo $solicitud['id_solicitud'] ?></td>
                                 <td><?php echo $solicitud['nombre_tecnico'] ?></td>
                                 <td><?php echo $solicitud['desc_resolucion']?></td>
-                                <td><?php echo $solicitud['departamento'] ?></td>
+                                <td class="d-none d-md-table-cell"><?php echo $solicitud['departamento'] ?></td>
                                 <td><?php echo $solicitud['tipo_solicitud'] ?></td>
-                                <td><?php echo $solicitud['solicitante'] ?></td>
+                                <td class="d-none d-md-table-cell"><?php echo $solicitud['solicitante'] ?></td>
                                 <td><?php echo $solicitud['estado'] ?></td>
                                 <td>
                                     <div class="d-flex gap-2 align-items-center">

@@ -47,8 +47,8 @@ $(function () {
                             <tr>
                                 <td>${solicitud.nombre_solicitante}</td>
                                 <td>${solicitud.departamento}</td>
-                                <td>${solicitud.piso}</td>
-                                <td>${solicitud.tipo_solicitud}</td>
+                                <td class="d-none d-md-table-cell">${solicitud.piso}</td>
+                                <td class="d-none d-md-table-cell">${solicitud.tipo_solicitud}</td>
                                 <td>${solicitud.descripcion}</td>
                                 <td>
                                     <button class="btn btn-success btn-sm btn-asignar" data-id-solicitud="${solicitud.id_solicitud}">

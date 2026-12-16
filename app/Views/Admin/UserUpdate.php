@@ -61,7 +61,7 @@
 
                     <div class="d-grid gap-2">
                         <?= form_submit('submit', 'Actualizar Usuario', ['class' => 'btn btn-warning btn-lg']) ?>
-                        <a href="<?= base_url('usuarios') ?>" class="btn btn-outline-secondary">Cancelar</a>
+                        <a href="<?= base_url('/administration') ?>" class="btn btn-outline-secondary">Cancelar</a>
                     </div>
                     <?= form_close() ?>
                 </div>

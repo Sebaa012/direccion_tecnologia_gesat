@@ -52,7 +52,7 @@
 
                     <div class="d-grid gap-2">
                         <?= form_submit('submit', 'Crear Usuario', ['class' => 'btn btn-primary btn-lg']) ?>
-                        <a href="<?= base_url('usuarios') ?>" class="btn btn-outline-secondary" onclick="validar()">Cancelar</a>
+                        <a href="<?= base_url('/administration') ?>" class="btn btn-outline-secondary" onclick="validar()">Cancelar</a>
                     </div>
                     <?= form_close() ?>
                 </div>

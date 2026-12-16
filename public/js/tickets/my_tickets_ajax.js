@@ -60,11 +60,11 @@ $(function () {
                     solicitudes.forEach(function (solicitud) {
                         tableTickets += `
                             <tr>
-                                <td>${escapeHtml(solicitud.id_solicitud)}</td>
+                                <td class="d-none d-md-table-cell">${escapeHtml(solicitud.id_solicitud)}</td>
                                 <td>${escapeHtml(solicitud.nombre_solicitante)}</td>
                                 <td>${escapeHtml(solicitud.departamento)}</td>
-                                <td>${escapeHtml(solicitud.piso)}</td>
-                                <td>${escapeHtml(solicitud.tipo_solicitud)}</td>
+                                <td class="d-none d-md-table-cell">${escapeHtml(solicitud.piso)}</td>
+                                <td class="d-none d-md-table-cell">${escapeHtml(solicitud.tipo_solicitud)}</td>
                                 <td>${escapeHtml(solicitud.descripcion)}</td>
                                 <td>
                                     <button type="button" class="btn btn-success btn-sm btn-resolve" data-id-solicitud="${escapeHtml(solicitud.id_solicitud)}" title="Resuelto">

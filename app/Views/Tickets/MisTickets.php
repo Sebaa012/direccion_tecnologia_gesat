@@ -42,15 +42,15 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col">
-                <div class="d-grid">
+                <div class="table-responsive">
                     <table class="table table-hover table-bordered">
                         <thead class="table-dark">
                             <tr>
-                                <th>ID</th>
+                                <th class="d-none d-md-table-cell">ID</th>
                                 <th>Solicitante</th>
                                 <th>Departamento</th>
-                                <th>Piso</th>
-                                <th>Requerimiento</th>
+                                <th class="d-none d-md-table-cell">Piso</th>
+                                <th class="d-none d-md-table-cell">Requerimiento</th>
                                 <th>Detalle</th>
                                 <th>Acción</th>
                             </tr>
