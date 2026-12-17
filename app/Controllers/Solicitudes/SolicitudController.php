@@ -323,4 +323,8 @@ class SolicitudController extends BaseController
             'tag'     => ($esResuelto ? 'ticket-resuelto-' : 'ticket-no-resuelto-') . $idTicket,
         ]);
     }
+
+    public function debugTicket(){
+        $this->asignateModel->getHistoryAsignate();
+    }
 }

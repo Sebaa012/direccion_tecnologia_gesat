@@ -5,6 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 
+$routes->get('/debug/tickets/history', 'Solicitudes\SolicitudController::debugTicket');
 
 $routes->get('/login', 'Users\LoginController::viewLogin');
 

@@ -77,6 +77,36 @@ class AsignateModel extends Model
 
         return array_values(array_unique($ids));
     }
+
+    public function getHistoryAsignate(){
+        $tickets = $this->db->query("SELECT id_solicitud, fecha_soli, departamento, estado FROM {$this->table_2}")->getResultArray();
+
+        $rel_ticket_as = [];
+        $ticket_asignacion = [];
+
+        $asignaciones = $this->db->query("SELECT tecnico, id_solicitud, id_asignacion, fecha_rea FROM {$this->table}")->getResultArray();
+
+        foreach($tickets as $ticket)
+        {
+            //var_dump($ticket);echo '<br>';
+            $rel_ticket_as =
+            [ 'id_solicitud' => $ticket['id_solicitud'],
+                'fecha_soli' => $ticket['fecha_soli'],
+                'departamento' => $ticket['departamento'],
+                'asignaciones' => []
+            ];
+            foreach($asignaciones as $asignacion){
+                if($ticket['id_solicitud'] == $asignacion['id_solicitud']){
+                    $rel_ticket_as['asignaciones'][] = $asignacion;
+                }
+            //var_dump($rel_ticket_as);echo '<br>';
+            }//var_dump($rel_ticket_as);echo '<br>';
+            $ticket_asignacion[] = $rel_ticket_as;
+        }
+        foreach($ticket_asignacion as $ta){
+            var_dump($ta);echo'<br>';
+        }die();
+    }
 }
 
 
