@@ -76,7 +76,11 @@ class ReportController extends BaseController
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['departamento'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['tipo_solicitud'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
                 $html .= '<td>' . htmlspecialchars((string) ($solicitud['descripcion'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                $html .= '<td>' . htmlspecialchars((string) ($solicitud['tecnico'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                if(!empty($solicitud['tecnico'])){
+                    $html .= '<td>' . htmlspecialchars((string) ($solicitud['tecnico'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                }else{
+                    $html.= '<td> NO ASIGNADO </td>';
+                }
                 $html .= '</tr>';
             }
         }

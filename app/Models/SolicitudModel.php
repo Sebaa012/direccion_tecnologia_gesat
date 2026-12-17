@@ -85,7 +85,7 @@ class SolicitudModel extends Model
                 JOIN bitacoras.asignaciones a ON a.id_solicitud = s.id_solicitud
                 JOIN autenticacion.usuarios u ON u.id_usuario = a.tecnico
                 WHERE fecha_soli >= (?::timestamp - INTERVAL '8 hours')
-                AND a.estado IN ('RESUELTO', 'NO RESUELTO', 'ASIGNADO', 'REASIGNADO')
+                AND a.estado IN ('RESUELTO', 'NO RESUELTO', 'ASIGNADO', 'REASIGNADO') OR s.estado IN ('EN ATENCIÓN', 'PENDIENTE')
                 ORDER BY s.id_solicitud",
             [$fecha_hoy]
         )->getResultArray();
