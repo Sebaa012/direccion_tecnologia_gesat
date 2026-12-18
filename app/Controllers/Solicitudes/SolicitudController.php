@@ -31,7 +31,11 @@ class SolicitudController extends BaseController
 
     public function seguimiento(){
         $departamentos = $this->departmentModel->getDepartamentos();
-        return view('Tickets/TicketSeguimiento', ['titulo' => 'Seguimiento de Tickets', 'departamentos' => $departamentos]);
+        $ticket_asignacion = $this->asignateModel->getHistoryAsignate();
+        return view('Tickets/TicketSeguimiento',
+            ['titulo' => 'Seguimiento de Tickets',
+            'departamentos' => $departamentos,
+            'ticket_asignacion' => $ticket_asignacion]);
     }
 
     public function setSolicitud()
@@ -103,7 +107,7 @@ class SolicitudController extends BaseController
         $this->solicitudModel->setSolicitudResolucion($idSolicitud, $data);
 
         foreach ($idUsuarios as $idUsuario) {
-            $this->asignateModel->setAsignacion($idUsuario, $idSolicitud, session()->get('id_usuario'));
+            $this->asignateModel->setAsignacion($idUsuario, $idSolicitud, session()->get('id_usuario'), null);
         }
 
         // Consultar datos del ticket y enviar notificación Push a los técnicos asignados ($idUsuarios)
@@ -156,8 +160,9 @@ class SolicitudController extends BaseController
             'fecha_res' => date('Y-m-d H:i:s')
         ]);
 
+        $count_id = $this->solicitudModel->getCountSolicitud($id_solicitud);
         foreach ($id_usuarios as $id_usuario) {
-            $this->asignateModel->setAsignacion($id_usuario, $id_solicitud, session()->get('id_usuario'));
+            $this->asignateModel->setAsignacion($id_usuario, $id_solicitud, session()->get('id_usuario'), $count_id);
         }
 
         // Notificar por Service Worker (Web Push) a los técnicos a quienes se reasignó el ticket escalado

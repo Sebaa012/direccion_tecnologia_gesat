@@ -66,6 +66,14 @@ class SolicitudModel extends Model
         return $this->db->query("SELECT * FROM {$this->table} WHERE id_solicitud = ?", [$id_solicitud])->getRowArray();
     }
 
+    public function getCountSolicitud($id_solicitud){
+        return $this->db->query("
+            SELECT COUNT(id_solicitud) as conteo
+            FROM {$this->table} WHERE id_solicitud = ?",
+        [$id_solicitud])->getRowArray();
+
+    }
+
 
     public function getSolicitudesReasignacion(){
         $solicitudes = $this->db->query(

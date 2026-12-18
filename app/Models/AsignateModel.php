@@ -14,22 +14,28 @@ class AsignateModel extends Model
         'id_solicitud',
         'asignante',
         'estado',
-        'fecha_asig'
+        'fecha_asig',
+        'cont_asig'
     ];
 
     protected $createdField = 'fecha_asig';
     protected $updatedField = 'fecha_resol';
 
-    public function setAsignacion($tecnico, $id_solicitud, $asignante)
+    public function setAsignacion($tecnico, $id_solicitud, $asignante, $count_id = null)
     {
         $data = [
             'tecnico' => $tecnico,
             'id_solicitud' => $id_solicitud,
             'asignante' => $asignante,
             'estado' => 'ASIGNADO',
-            'fecha_asig' => date('Y-m-d H:i:s')
+            'fecha_asig' => date('Y-m-d H:i:s'),
+            'cont_asig' => 0,
         ];
 
+        if( $count_id != null && intval($count_id['conteo']) > 0){
+            $data['cont_asig'] = intval($count_id['conteo']);
+            //var_dump($data['cont_asig']);die();
+        }
         return $this->insert($data);
     }
 
@@ -79,12 +85,18 @@ class AsignateModel extends Model
     }
 
     public function getHistoryAsignate(){
-        $tickets = $this->db->query("SELECT id_solicitud, fecha_soli, departamento, estado FROM {$this->table_2}")->getResultArray();
+        $tickets = $this->db->query("
+            SELECT id_solicitud, fecha_soli, departamento, estado
+            FROM {$this->table_2}")
+        ->getResultArray();
 
         $rel_ticket_as = [];
         $ticket_asignacion = [];
 
-        $asignaciones = $this->db->query("SELECT tecnico, id_solicitud, id_asignacion, fecha_rea FROM {$this->table}")->getResultArray();
+        $asignaciones = $this->db->query("
+            SELECT CONCAT(u.nombre_u, ' ', u.apellido_u ) as tecnico, a.id_solicitud, a.id_asignacion, a.fecha_asig, a.fecha_rea
+            FROM {$this->table} a JOIN autenticacion.usuarios u ON a.tecnico = u.id_usuario")
+        ->getResultArray();
 
         foreach($tickets as $ticket)
         {
