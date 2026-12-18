@@ -88,7 +88,6 @@ class AsignateModel extends Model
 
         foreach($tickets as $ticket)
         {
-            //var_dump($ticket);echo '<br>';
             $rel_ticket_as =
             [ 'id_solicitud' => $ticket['id_solicitud'],
                 'fecha_soli' => $ticket['fecha_soli'],
@@ -99,18 +98,12 @@ class AsignateModel extends Model
                 if($ticket['id_solicitud'] == $asignacion['id_solicitud']){
                     $rel_ticket_as['asignaciones'][] = $asignacion;
                 }
-            //var_dump($rel_ticket_as);echo '<br>';
-            }//var_dump($rel_ticket_as);echo '<br>';
+            }
             $ticket_asignacion[] = $rel_ticket_as;
         }
-        foreach($ticket_asignacion as $ta){
-            var_dump($ta);echo'<br>';
-        }die();
+        /*foreach($ticket_asignacion as $ta){
+        var_dump($ta);echo'<br>';
+        }die();*/
+        return $ticket_asignacion;
     }
 }
-
-
-
-
-
-?>

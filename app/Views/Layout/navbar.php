@@ -27,7 +27,7 @@
                 </li>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="" href="<?= base_url('/tickets/seguimiento') ?>" id="elem2"><i class="fa-solid fa-newspaper"></i>Seguimiento</a>
+                    <a class="nav-link" aria-current="" href="<?= base_url('/tickets/seguimiento') ?>" id="elem2"><i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i>Seguimiento</a>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">

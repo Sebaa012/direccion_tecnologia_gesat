@@ -325,6 +325,9 @@ class SolicitudController extends BaseController
     }
 
     public function debugTicket(){
-        $this->asignateModel->getHistoryAsignate();
+        $ticket_asignacion = $this->asignateModel->getHistoryAsignate();
+
+        return view('Debug/debugViewTicket', ['ticket_asignacion' => $ticket_asignacion]);
+
     }
 }

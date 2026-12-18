@@ -47,6 +47,7 @@
                             '' => 'Seleccione el tipo de solicitud',
                             'Sin conexión a internet' => 'Sin conexión a internet',
                             'Equipo no enciende' => 'Equipo no enciende',
+                            'Equipo para formatear' => 'Equipo para formatear',
                             'Office no funciona' => 'Office no funciona',
                             'Problema de impresora' => 'Problema de impresora',
                             'Falla de Teléfono IP' => 'Falla de Teléfono IP',
