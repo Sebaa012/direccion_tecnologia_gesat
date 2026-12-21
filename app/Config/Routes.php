@@ -10,10 +10,10 @@ $routes->get('/debug/tickets/history', 'Solicitudes\SolicitudController::debugTi
 $routes->get('/login', 'Users\LoginController::viewLogin');
 
 $routes->group('solicitudes', ['namespace' => 'App\Controllers\Solicitudes'],
-    function( $routes){
-        $routes->get('/', 'Solicitudes\SolicitudController::solicitudes');
-        $routes->post('/guardar', 'Solicitudes\SolicitudController::setSolicitud');
-        $routes->get('/pdf_ticket/(:num)', 'Reportes\ReportController::pdfTicket/$1');
+    function ($routes) {
+        $routes->get('/', 'SolicitudController::solicitudes');
+        $routes->post('guardar', 'SolicitudController::setSolicitud');
+        $routes->get('pdf_ticket/(:num)', 'ReportController::pdfTicket/$1', ['namespace' => 'App\Controllers\Reportes']);
     }
 );
 
