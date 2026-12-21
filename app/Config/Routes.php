@@ -25,7 +25,7 @@ $routes->post('/reportes/historial', 'Reportes\ReportController::generateReportS
 $routes->post('/logout', 'Users\LoginController::logout');
 $routes->post('notificaciones/suscribir', 'Notificaciones\NotificacionController::suscribir');
 $routes->get('notificaciones/estado-sesion', 'Notificaciones\NotificacionController::estadoSesion');
-
+$routes->get('solicitudes/tickets', 'Solicitudes\SolicitudController::viewUserTickets');
 $routes->group(
     'administration',
     ['namespace' => 'App\Controllers\Users'],
@@ -50,6 +50,7 @@ $routes->group(
         $routes->get('mytickets', 'SolicitudController::misTickets');
         $routes->get('mytickets/listar', 'SolicitudController::listarMisTicketsAjax');
         $routes->get('listar', 'SolicitudController::listarTicketsAjax');
+        $routes->get('listar_user', 'SolicitudController::listarTicketsAjaxUsers');
         $routes->post('asignar', 'SolicitudController::asignarTicketsAjax');
         $routes->post('reasignar', 'SolicitudController::reasignarTicket');
         $routes->get('pendientes', 'SolicitudController::ticketsPendientes');

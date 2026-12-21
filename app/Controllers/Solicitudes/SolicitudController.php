@@ -85,6 +85,12 @@ class SolicitudController extends BaseController
         return $this->response->setJSON($solicitudes);
     }
 
+    public function listarTicketsAjaxUsers()
+    {
+        $solicitudes = $this->solicitudModel->getSolicitudesUsers();
+        return $this->response->setJSON($solicitudes);
+    }
+
     public function asignarTicketsAjax()
     {
         $idSolicitud = $this->request->getPost('id_solicitud');
@@ -134,6 +140,10 @@ class SolicitudController extends BaseController
             'asignados' => $idUsuarios,
             'csrf_hash' => csrf_hash(),
         ]);
+    }
+
+    public function viewUserTickets(){
+        return view('Tickets/TicketsUsers', ['titulo' => 'Listado de Tickets']);
     }
 
     public function reasignarTicket()

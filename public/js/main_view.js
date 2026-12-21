@@ -1,4 +1,4 @@
 $(document).ready(function () {
-  $(".container").hide().fadeIn(500);
-  $("#group_cards").hide().fadeIn(2500);
+  $(".container").hide().fadeIn(1000);
+  $("#group_cards").hide().fadeIn(1200);
 })

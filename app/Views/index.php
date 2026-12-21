@@ -33,7 +33,7 @@
     <!-- Fila con dos tarjetas centradas y separadas -->
     <div class="row justify-content-center g-4" id="group_cards">
         <!-- Tarjeta Izquierda -->
-        <div class="col-12 col-md-5 col-lg-4">
+        <div class="col-12 col-md-4 col-lg-3">
             <div class="card shadow-sm h-100 border-0">
                 <div class="card-body text-center p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -50,7 +50,7 @@
         </div>
 
         <!-- Tarjeta Derecha -->
-        <div class="col-12 col-md-5 col-lg-4">
+        <div class="col-12 col-md-4 col-lg-3">
             <div class="card shadow-sm h-100 border-0">
                 <div class="card-body text-center p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -61,6 +61,22 @@
                     </div>
                     <form action="<?php echo base_url('/solicitudes'); ?>" method="get">
                         <button type="submit" class="btn btn-secondary w-100 py-2">Reportar Incidencia</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body text-center p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="card-title text-info fw-semibold mb-3"><i class="fa-solid fa-file-medical"></i> Visualizar Tickets</h4>
+                        <p class="card-text text-muted mb-4">
+                            Seguimiento del estado de su ticket.
+                        </p>
+                    </div>
+                    <form action="<?php echo base_url('/solicitudes/tickets'); ?>" method="get">
+                        <button type="submit" class="btn btn-info text-white w-100 py-2">Visualizar Tickets</button>
                     </form>
                 </div>
             </div>
