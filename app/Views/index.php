@@ -4,7 +4,7 @@
 
 <?php if(session()->get('rol') == 'ADMINISTRADOR') { ?>
     <script>
-        window.location.href = "/dashboard";
+        window.location.href = "/tickets/dashboard";
     </script>
 <?php } else if((session()->get('rol') == 'TECNICO')) { ?>
     <script>

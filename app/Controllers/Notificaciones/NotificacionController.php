@@ -51,7 +51,7 @@ class NotificacionController extends BaseController
                 'message' => ($rol === 'TECNICO')
                     ? "Sesión iniciada correctamente. Tienes {$total} ticket(s) asignado(s) en bandeja."
                     : 'Sesión de Administrador activa en GESAT.',
-                'url'     => ($rol === 'TECNICO') ? '/tickets/mytickets' : '/dashboard',
+                'url'     => ($rol === 'TECNICO') ? '/tickets/mytickets' : '/tickets/dashboard',
                 'tag'     => 'welcome-' . $idUsuario,
             ]);
         }

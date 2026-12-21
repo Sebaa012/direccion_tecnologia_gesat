@@ -70,7 +70,7 @@ class SolicitudController extends BaseController
             $this->solicitudModel->setSolicitudResolucion($id_solicitud, $data);
             return true;
         }
-        return redirect()->to('/dashboard?error=1');
+        return redirect()->to('/tickets/dashboard?error=1');
     }
 
     public function dashboard()
@@ -85,11 +85,11 @@ class SolicitudController extends BaseController
         return $this->response->setJSON($solicitudes);
     }
 
-    public function listarTicketsAjaxUsers()
+    /*public function listarTicketsAjaxUsers()
     {
         $solicitudes = $this->solicitudModel->getSolicitudesUsers();
         return $this->response->setJSON($solicitudes);
-    }
+        }*/
 
     public function asignarTicketsAjax()
     {
@@ -334,7 +334,7 @@ class SolicitudController extends BaseController
                 $esResuelto ? 'Detalle' : 'Motivo',
                 $detalle
             ),
-            'url'     => $esResuelto ? '/dashboard' : '/tickets/pendientes',
+            'url'     => $esResuelto ? '/tickets/dashboard' : '/tickets/pendientes',
             'tag'     => ($esResuelto ? 'ticket-resuelto-' : 'ticket-no-resuelto-') . $idTicket,
         ]);
     }

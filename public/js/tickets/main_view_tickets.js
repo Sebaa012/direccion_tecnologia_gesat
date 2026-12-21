@@ -39,25 +39,29 @@ $(function () {
             dataType: "JSON",
             success: function (solicitudes) {
                 let tableTickets = '';
-                if (!solicitudes || solicitudes.length == 0) {
-                    tableTickets = '<tr><td colspan="6" class="text-center">No hay tickets disponibles</td></tr>';
-                } else {
+                if (solicitudes && solicitudes.length > 0) {
                     solicitudes.forEach(function (solicitud) {
-                        tableTickets += `
-                            <tr>
-                                <td>${solicitud.nombre_solicitante}</td>
-                                <td>${solicitud.departamento}</td>
-                                <td class="d-none d-md-table-cell">${solicitud.piso}</td>
-                                <td class="d-none d-md-table-cell">${solicitud.tipo_solicitud}</td>
-                                <td>${solicitud.descripcion}</td>
-                                <td>
-                                    <button class="btn btn-success btn-sm btn-asignar" data-id-solicitud="${solicitud.id_solicitud}">
-                                        <i class="fa-solid fa-save"></i> Asignar
-                                    </button>
-                                </td>
-                            </tr>
-                        `;
+                        if (solicitud.estado === 'PENDIENTE') {
+                            tableTickets += `
+                              <tr>
+                                  <td>${solicitud.nombre_solicitante}</td>
+                                  <td>${solicitud.departamento}</td>
+                                  <td class="d-none d-md-table-cell">${solicitud.piso}</td>
+                                  <td class="d-none d-md-table-cell">${solicitud.tipo_solicitud}</td>
+                                  <td>${solicitud.descripcion}</td>
+                                  <td>
+                                      <button class="btn btn-success btn-sm btn-asignar" data-id-solicitud="${solicitud.id_solicitud}">
+                                          <i class="fa-solid fa-save"></i> Asignar
+                                      </button>
+                                  </td>
+                              </tr>
+                          `;
+                        }
                     });
+                }
+
+                if (tableTickets === '') {
+                    tableTickets = '<tr><td colspan="6" class="text-center">No hay tickets disponibles</td></tr>';
                 }
                 $('#ticket-list').html(tableTickets);
             },

@@ -51,7 +51,7 @@ class LoginController extends BaseController
                 $pushService->sendToUsers([(int) $usuario['id_usuario']], [
                     'title'   => 'Inicio de Sesión en GESAT',
                     'message' => 'Hola ' . $usuario['nombre_u'] . ', se ha iniciado sesión en tu cuenta (' . date('d/m/Y H:i') . ').',
-                    'url'     => ($usuario['rol'] === 'TECNICO') ? '/tickets/mytickets' : '/dashboard',
+                    'url'     => ($usuario['rol'] === 'TECNICO') ? '/tickets/mytickets' : '/tickets/dashboard',
                     'tag'     => 'login-user-' . $usuario['id_usuario'],
                 ]);
                 $nombre_completo = $usuario['nombre_u'] . ' ' . $usuario['apellido_u'];
@@ -64,7 +64,7 @@ class LoginController extends BaseController
                 //log_message('debug', 'Controllerr Login ID Session: ' . json_encode($session->get('id_session')));
 
                 if($usuario['rol']== 'ADMINISTRADOR'){
-                    return redirect()->to('/dashboard');
+                    return redirect()->to('/tickets/dashboard');
                 }else{
                     return redirect()->to('/tickets/mytickets');
                 }

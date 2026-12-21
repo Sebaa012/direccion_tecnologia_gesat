@@ -6,7 +6,7 @@ $(document).ready(function () {
 
   function obtenerTickets() {
       $.ajax({
-          url: window.baseURL + "tickets/listar_user",
+          url: window.baseURL + "tickets/listar",
           method: "GET",
           dataType: "JSON",
           success: function (solicitudes) {

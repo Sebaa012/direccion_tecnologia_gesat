@@ -58,14 +58,14 @@ class SolicitudModel extends Model
     }
 
     public function getSolicitudes(){
-        $solicitudes = $this->db->table($this->table)->where('estado', 'PENDIENTE')->orderBy('fecha_soli', 'DESC')->get();
-        return $solicitudes->getResultArray();
-    }
-
-    public function getSolicitudesUsers(){
         $solicitudes = $this->db->table($this->table)->where('estado', 'PENDIENTE')->orWhere('estado', 'EN ATENCIÓN')->orderBy('fecha_soli', 'DESC')->get();
         return $solicitudes->getResultArray();
     }
+
+    /*public function getSolicitudesUsers(){
+        $solicitudes = $this->db->table($this->table)->where('estado', 'PENDIENTE')->orWhere('estado', 'EN ATENCIÓN')->orderBy('fecha_soli', 'DESC')->get();
+        return $solicitudes->getResultArray();
+        }*/
 
     public function getSolicitud($id_solicitud){
         return $this->db->query("SELECT * FROM {$this->table} WHERE id_solicitud = ?", [$id_solicitud])->getRowArray();

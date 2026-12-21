@@ -9,12 +9,16 @@ $routes->get('/debug/tickets/history', 'Solicitudes\SolicitudController::debugTi
 
 $routes->get('/login', 'Users\LoginController::viewLogin');
 
+$routes->group('solicitudes', ['namespace' => 'App\Controllers\Solicitudes'],
+    function( $routes){
+        $routes->get('/', 'Solicitudes\SolicitudController::solicitudes');
+        $routes->post('/guardar', 'Solicitudes\SolicitudController::setSolicitud');
+        $routes->get('/pdf_ticket/(:num)', 'Reportes\ReportController::pdfTicket/$1');
+    }
+);
 
 $routes->post('/Users/LoginController/login', 'Users\LoginController::login');
-$routes->get('/dashboard', 'Solicitudes\SolicitudController::dashboard');
-$routes->get('/solicitudes', 'Solicitudes\SolicitudController::solicitudes');
-$routes->post('/saveSolicitud', 'Solicitudes\SolicitudController::setSolicitud');
-$routes->get('/solicitud/pdf_ticket/(:num)', 'Reportes\ReportController::pdfTicket/$1');
+
 
 $routes->get('/reportes', 'Reportes\ReportController::reportView');
 $routes->get('/reportes/bitacora', 'Reportes\ReportController::generateReportBitacoras');
@@ -50,7 +54,7 @@ $routes->group(
         $routes->get('mytickets', 'SolicitudController::misTickets');
         $routes->get('mytickets/listar', 'SolicitudController::listarMisTicketsAjax');
         $routes->get('listar', 'SolicitudController::listarTicketsAjax');
-        $routes->get('listar_user', 'SolicitudController::listarTicketsAjaxUsers');
+        $routes->get('dashboard', 'SolicitudController::dashboard');
         $routes->post('asignar', 'SolicitudController::asignarTicketsAjax');
         $routes->post('reasignar', 'SolicitudController::reasignarTicket');
         $routes->get('pendientes', 'SolicitudController::ticketsPendientes');

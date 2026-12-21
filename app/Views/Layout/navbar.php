@@ -9,7 +9,7 @@
 
                 <?php if (session()->get('rol') == 'ADMINISTRADOR') { ?>
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="" href="<?= base_url('/dashboard') ?>" id="elem1"><i class="fa-solid fa-ticket"></i> Tickets</a>
+                        <a class="nav-link" aria-current="" href="<?= base_url('/tickets/dashboard') ?>" id="elem1"><i class="fa-solid fa-ticket"></i> Tickets</a>
                     </li>
 
                     <li class="nav-item">

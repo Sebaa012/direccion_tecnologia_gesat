@@ -4,7 +4,7 @@
 
 <?php if (session()->get('rol') != null) { ?>
     <script>
-        window.location.href = "/dashboard";
+        window.location.href = "/tickets/dashboard";
     </script>
 <?php } ?>
 
@@ -22,7 +22,7 @@
                 <?= esc(session()->getFlashdata('success')) ?>
             </div>
             <div class="col-6 text-center">
-                <a href="<?=base_url('/solicitud/pdf_ticket/'.session()->get('id_solicitud')) ?>" download class="btn btn-primary fw-bold text-white w-25"><i class="fa-solid fa-file"></i>Ticket PDF</a>
+                <a href="<?= base_url('/solicitudes/pdf_ticket/' . session()->get('id_solicitud')) ?>" download class="btn btn-primary fw-bold text-white w-25"><i class="fa-solid fa-file"></i>Ticket PDF</a>
             </div>
             <?php } ?>
         <?php if (isset($_GET['error']) && $_GET['error'] == 1) { ?>
@@ -38,7 +38,7 @@
                 <h1 class="card-title text-center h3 mb-1">Solicitud de Soporte</h1>
                 <h2 class="text-center text-muted h6 mb-4">Reportar una falla</h2>
 
-                <?= form_open('saveSolicitud', ['id' => 'form_solicitud']) ?>
+                <?= form_open('solicitudes/guardar', ['id' => 'form_solicitud']) ?>
 
                 <div class="row mb-3 align-items-center">
                     <?= form_label('Tipo de solicitud', 'tipo_solicitud', ['class' => 'col-sm-4 col-form-label']); ?>
