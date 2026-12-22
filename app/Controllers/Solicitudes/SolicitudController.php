@@ -23,6 +23,11 @@ class SolicitudController extends BaseController
         $this->asignateModel = new AsignateModel();
         helper(['form', 'url']);
     }
+
+    public function debugTicketInsert(){
+        return view('Tickets/TicketInsert');
+    }
+
     public function solicitudes()
     {
         $departamentos = $this->departmentModel->getDepartamentos();

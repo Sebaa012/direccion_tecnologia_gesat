@@ -55,6 +55,7 @@ $routes->group(
         $routes->get('mytickets/listar', 'SolicitudController::listarMisTicketsAjax');
         $routes->get('listar', 'SolicitudController::listarTicketsAjax');
         $routes->get('dashboard', 'SolicitudController::dashboard');
+        $routes->get('insert', 'SolicitudController::debugTicketInsert');
         $routes->post('asignar', 'SolicitudController::asignarTicketsAjax');
         $routes->post('reasignar', 'SolicitudController::reasignarTicket');
         $routes->get('pendientes', 'SolicitudController::ticketsPendientes');
